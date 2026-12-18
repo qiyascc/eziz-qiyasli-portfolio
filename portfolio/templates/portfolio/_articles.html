@@ -2,7 +2,7 @@
   {% for a in articles %}
   <a href="{{ a.get_absolute_url }}" class="row row-article reveal">
     <span class="mono r-ix">{{ forloop.counter|pad }}</span>
-    <{{ tag|default:"h3" }} class="r-title">{{ a.title }}</{{ tag|default:"h3" }}>
+    <{{ tag|default:"h3" }} class="r-title">{{ a.tr.title }}</{{ tag|default:"h3" }}>
     <span class="mono r-meta"><time datetime="{{ a.created|date:'Y-m-d' }}">{{ a.created|date:"d.m.Y" }}</time></span>
     <span class="r-arrow" aria-hidden="true">&rarr;</span>
   </a>

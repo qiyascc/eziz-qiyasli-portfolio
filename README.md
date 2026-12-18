@@ -13,6 +13,7 @@ Live: https://eziz-qiyasli.ubermensch.cc
 - `/qalereya/` gallery with lightbox (standalone photos plus project photos)
 - `/meslehetler/` advice articles, `/suallar/` questions and answers
 - `/haqqinda/` about, `/sosial/` social links, `/elaqe/` contact details and a message form
+- `/ru/` the same site in Russian, with its own addresses: `/ru/uslugi/`, `/ru/elektrik/baku/`, `/ru/proekty/`, `/ru/sovety/`, `/ru/kontakty/` and so on
 - `/admin/` admin panel ([django-cc-admin](https://pypi.org/project/django-cc-admin/))
 
 ## Admin
@@ -25,6 +26,16 @@ Live: https://eziz-qiyasli.ubermensch.cc
 - **Messages**: contact form submissions, with a badge for unread ones
 
 Uploaded images are scaled down to 2200px on the long side and served as resized WebP copies.
+
+## Languages
+
+Azerbaijani is the main language; Russian lives under `/ru/`.
+
+- Every model has a **Russian** section in the admin. Services, areas and projects fall back to the Azerbaijani text until they are translated, and such fallback pages are kept out of search (`noindex`, no sitemap entry). Articles and questions appear on the Russian site only once they are translated.
+- Russian addresses are built from the Russian title (`Баку` becomes `/ru/elektrik/baku/`) and can be changed in the admin.
+- Interface text is in `locale/ru/LC_MESSAGES/django.po`; message ids are the Azerbaijani originals. After editing it run `manage.py compilemessages -l ru` (needs GNU gettext). The compiled `.mo` file is committed, so servers do not need gettext.
+- Page titles and descriptions for search are written per language in `portfolio/views.py`.
+- Pages link to each other with `hreflang` tags and in the sitemap. The contact form records which language a message came from.
 
 ## Search engines
 
@@ -47,7 +58,7 @@ python -m venv .venv
 .venv/bin/python manage.py runserver
 ```
 
-`setup_site` creates the settings record and the starter services, areas, questions and articles from `portfolio/content.py`. It never overwrites what is already there.
+`setup_site` creates the settings record and the starter services, areas, questions and articles from `portfolio/content.py`, with their Russian text from `portfolio/content_ru.py`. It never overwrites what is already there.
 
 ## Production
 

@@ -1,20 +1,20 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% include "portfolio/_crumbs.html" %}
-    <h1 class="page-title"><span class="line"><span>Elektrik ustası</span></span> <span class="line"><span class="accent">çağır.</span></span></h1>
-    <p class="lead reveal">Zəng edin, WhatsApp-a yazın və ya formanı doldurun — işin ünvanı və həcmini qeyd edin.</p>
+    <h1 class="page-title">{% lines _("Elektrik ustası|çağır.") %}</h1>
+    <p class="lead reveal">{% translate "Zəng edin, WhatsApp-a yazın və ya formanı doldurun — işin ünvanı və həcmini qeyd edin." %}</p>
   </div>
 </section>
 <section class="sec sec-top0">
   <div class="wrap contact">
     <div class="contact-info reveal">
-      {% if site.phone %}<a href="tel:{{ site.phone_link }}" class="ci">{% icon 'phone' %}<span><small class="tag">Telefon</small>{{ site.phone }}</span></a>{% endif %}
+      {% if site.phone %}<a href="tel:{{ site.phone_link }}" class="ci">{% icon 'phone' %}<span><small class="tag">{% translate "Telefon" %}</small>{{ site.phone }}</span></a>{% endif %}
       {% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" class="ci">{% icon 'whatsapp' %}<span><small class="tag">WhatsApp</small>{{ site.whatsapp }}</span></a>{% endif %}
-      {% if site.email %}<a href="mailto:{{ site.email }}" class="ci">{% icon 'mail' %}<span><small class="tag">E-poçt</small>{{ site.email }}</span></a>{% endif %}
-      <div class="ci">{% icon 'pin' %}<span><small class="tag">Xidmət ərazisi</small>{{ site.location }}</span></div>
-      {% if site.working_hours %}<div class="ci">{% icon 'clock' %}<span><small class="tag">İş saatları</small>{{ site.working_hours }}</span></div>{% endif %}
+      {% if site.email %}<a href="mailto:{{ site.email }}" class="ci">{% icon 'mail' %}<span><small class="tag">{% translate "E-poçt" %}</small>{{ site.email }}</span></a>{% endif %}
+      <div class="ci">{% icon 'pin' %}<span><small class="tag">{% translate "Xidmət ərazisi" %}</small>{{ site.tr.location }}</span></div>
+      {% if site.working_hours %}<div class="ci">{% icon 'clock' %}<span><small class="tag">{% translate "İş saatları" %}</small>{{ site.tr.working_hours }}</span></div>{% endif %}
       {% if socials %}<div class="ci-socials">{% for s in socials %}<a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.get_platform_display }}">{% icon s.platform %}</a>{% endfor %}</div>{% endif %}
     </div>
     <form method="post" class="form reveal" novalidate>
@@ -23,12 +23,12 @@
       {{ form.website }}
       {% for field in form.visible_fields %}
       <label class="field {% if field.errors %}err{% endif %}">
-        <span class="tag">{% if field.name == 'name' %}Ad{% elif field.name == 'phone' %}Telefon{% elif field.name == 'email' %}E-poçt{% else %}Mesaj{% endif %}</span>
+        <span class="tag">{% if field.name == 'name' %}{% translate "Ad" %}{% elif field.name == 'phone' %}{% translate "Telefon" %}{% elif field.name == 'email' %}{% translate "E-poçt" %}{% else %}{% translate "Mesaj" %}{% endif %}</span>
         {{ field }}
-        {% if field.errors %}<small>Bu xananı düzgün doldurun.</small>{% endif %}
+        {% if field.errors %}<small>{% translate "Bu xananı düzgün doldurun." %}</small>{% endif %}
       </label>
       {% endfor %}
-      <button class="btn btn-solid" type="submit">Göndər &rarr;</button>
+      <button class="btn btn-solid" type="submit">{% translate "Göndər" %} &rarr;</button>
     </form>
   </div>
 </section>

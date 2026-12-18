@@ -36,6 +36,18 @@ def pad(value, width=2):
 
 
 @register.simple_tag
+def lines(*parts):
+    """Heading lines for the reveal animation; one 'a|b' string or several parts. The last line is accented."""
+    if len(parts) == 1:
+        parts = str(parts[0]).split("|")
+    last = len(parts) - 1
+    return mark_safe(" ".join(
+        format_html('<span class="line"><span{}>{}</span></span>', mark_safe(' class="accent"') if n == last and last else "", part)
+        for n, part in enumerate(parts)
+    ))
+
+
+@register.simple_tag
 def img(image, alt="", sizes="100vw", lazy=True, cls="", width=960):
     """Responsive <img> with WebP sources and fixed dimensions."""
     if not image:

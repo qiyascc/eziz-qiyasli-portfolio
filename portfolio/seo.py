@@ -1,7 +1,10 @@
 import json
 
 from django.templatetags.static import static
+from django.urls import reverse
 from django.utils.safestring import mark_safe
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 SEARCH_NAMES = [
     "Əziz Qiyaslı",
@@ -26,6 +29,26 @@ KEYWORDS = [
     "azerbaycan elektrik",
 ]
 
+SEARCH_NAMES_RU = ["Азиз Гияслы", "Электрик Азиз Гияслы", "Мастер-электрик Азиз Гияслы", "Əziz Qiyaslı", "Eziz Qiyasli"]
+
+KEYWORDS_RU = [
+    "электрик", "электрик Баку", "электрик в Баку", "вызов электрика", "услуги электрика", "электрик на дом",
+    "мастер электрик", "электромонтаж", "электромонтажные работы", "сборка электрощита", "замена проводки",
+    "электрик Сумгаит", "электрик в Сумгаите", "электрик Локбатан", "электрик Азербайджан", "Азиз Гияслы",
+]
+
+
+def russian():
+    return get_language() == "ru"
+
+
+def keywords():
+    return KEYWORDS_RU if russian() else KEYWORDS
+
+
+def country():
+    return {"@type": "Country", "name": _("Azərbaycan")}
+
 
 def dump(graph):
     data = {"@context": "https://schema.org", "@graph": [g for g in graph if g]}
@@ -47,23 +70,23 @@ def base_graph(request, site, socials, areas, services):
     i = ids(request)
     image = site_image(request, site)
     same_as = [s.url for s in socials]
-    place_names = [a.name for a in areas]
+    place_names = [a.tr.name for a in areas]
+    title = f"{site.tr.name} — {site.tr.role}"
     business = {
         "@type": "Electrician",
         "@id": i["business"],
-        "name": f"{site.name} — {site.role}",
-        "alternateName": SEARCH_NAMES,
+        "name": title,
+        "alternateName": SEARCH_NAMES_RU if russian() else SEARCH_NAMES,
         "url": i["root"],
         "image": image,
         "logo": request.build_absolute_uri(static("portfolio/icon-512.png")),
-        "description": site.meta_description or site.tagline,
-        "slogan": site.tagline,
+        "description": site.own("meta_description") or site.tr.tagline,
+        "slogan": site.tr.tagline,
         "founder": {"@id": i["person"]},
         "employee": {"@id": i["person"]},
         "knowsLanguage": "az",
-        "areaServed": [{"@type": "City", "name": n} for n in place_names]
-        + [{"@type": "Country", "name": "Azərbaycan"}],
-        "keywords": ", ".join(KEYWORDS),
+        "areaServed": [{"@type": "City", "name": n} for n in place_names] + [country()],
+        "keywords": ", ".join(keywords()),
     }
     if site.phone:
         business["telephone"] = site.phone_link
@@ -80,7 +103,7 @@ def base_graph(request, site, socials, areas, services):
         business["address"] = {
             "@type": "PostalAddress",
             "addressCountry": "AZ",
-            **({"addressLocality": site.base_city} if site.base_city else {}),
+            **({"addressLocality": locality(site.base_city, areas)} if site.base_city else {}),
             **({"streetAddress": site.street_address} if site.street_address else {}),
         }
     if site.latitude is not None and site.longitude is not None:
@@ -94,13 +117,13 @@ def base_graph(request, site, socials, areas, services):
     if services:
         business["hasOfferCatalog"] = {
             "@type": "OfferCatalog",
-            "name": "Elektrik xidmətləri",
+            "name": _("Elektrik xidmətləri"),
             "itemListElement": [
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": s.title,
+                        "name": s.tr.title,
                         "url": request.build_absolute_uri(s.get_absolute_url()),
                     },
                 }
@@ -110,12 +133,12 @@ def base_graph(request, site, socials, areas, services):
     person = {
         "@type": "Person",
         "@id": i["person"],
-        "name": site.name,
-        "alternateName": ["Eziz Qiyasli", "Əziz usta", "Qiyaslı"],
-        "jobTitle": site.role,
-        "url": request.build_absolute_uri("/haqqinda/"),
+        "name": site.tr.name,
+        "alternateName": ["Əziz Qiyaslı", "Eziz Qiyasli"] if russian() else ["Eziz Qiyasli", "Əziz usta", "Qiyaslı"],
+        "jobTitle": site.tr.role,
+        "url": request.build_absolute_uri(reverse("about")),
         "worksFor": {"@id": i["business"]},
-        "knowsAbout": [s.title for s in services] or ["Elektrik montajı"],
+        "knowsAbout": [s.tr.title for s in services] or ["Elektrik montajı"],
     }
     if site.portrait:
         person["image"] = request.build_absolute_uri(site.portrait.url)
@@ -126,17 +149,23 @@ def base_graph(request, site, socials, areas, services):
         "@id": i["website"],
         "url": i["root"],
         "name": f"{site.name} — {site.role}",
-        "alternateName": site.name,
-        "inLanguage": "az",
+        "alternateName": [site.name, site.name_ru] if site.name_ru else site.name,
+        "inLanguage": ["az", "ru"],
         "publisher": {"@id": i["business"]},
     }
     return [website, business, person]
 
 
+def locality(city, areas):
+    """Name of the base city in the active language, when it matches an area."""
+    match = next((a for a in areas if a.name.lower() == city.lower()), None)
+    return match.tr.name if match else city
+
+
 def breadcrumbs(request, crumbs):
     if not crumbs:
         return None
-    items = [("Ana səhifə", "/")] + list(crumbs)
+    items = [(_("Ana səhifə"), reverse("home"))] + list(crumbs)
     return {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -153,7 +182,7 @@ def faq_page(faqs):
     return {
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": f.question, "acceptedAnswer": {"@type": "Answer", "text": f.answer}}
+            {"@type": "Question", "name": f.tr.question, "acceptedAnswer": {"@type": "Answer", "text": f.tr.answer}}
             for f in faqs
         ],
     }
@@ -163,13 +192,12 @@ def service(request, item, areas):
     i = ids(request)
     return {
         "@type": "Service",
-        "name": item.title,
-        "serviceType": item.title,
-        "description": item.meta_description or item.description,
+        "name": item.tr.title,
+        "serviceType": item.tr.title,
+        "description": item.own("meta_description") or item.tr.description,
         "url": request.build_absolute_uri(item.get_absolute_url()),
         "provider": {"@id": i["business"]},
-        "areaServed": [{"@type": "City", "name": a.name} for a in areas]
-        + [{"@type": "Country", "name": "Azərbaycan"}],
+        "areaServed": [{"@type": "City", "name": a.tr.name} for a in areas] + [country()],
     }
 
 
@@ -177,20 +205,20 @@ def area_service(request, area, services):
     i = ids(request)
     return {
         "@type": "Service",
-        "name": f"{area.locative} elektrik ustası",
-        "serviceType": "Elektrik ustası",
+        "name": area.heading,
+        "serviceType": _("Elektrik ustası"),
         "url": request.build_absolute_uri(area.get_absolute_url()),
         "provider": {"@id": i["business"]},
         "areaServed": {
             "@type": "City",
-            "name": area.name,
-            "containedInPlace": {"@type": "Country", "name": "Azərbaycan"},
+            "name": area.tr.name,
+            "containedInPlace": country(),
         },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": f"{area.locative} elektrik xidmətləri",
+            "name": _("%(place)s elektrik xidmətləri") % {"place": area.place},
             "itemListElement": [
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{s.title} — {area.name}"}}
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{s.tr.title} — {area.tr.name}"}}
                 for s in services
             ],
         },
@@ -201,16 +229,16 @@ def project(request, item, images):
     i = ids(request)
     data = {
         "@type": "CreativeWork",
-        "name": item.title,
-        "headline": item.title,
-        "description": item.summary or item.description[:300],
+        "name": item.tr.title,
+        "headline": item.tr.title,
+        "description": item.tr.summary or item.tr.description[:300],
         "url": request.build_absolute_uri(item.get_absolute_url()),
         "creator": {"@id": i["person"]},
-        "inLanguage": "az",
+        "inLanguage": get_language(),
         "dateModified": item.updated.isoformat(),
     }
     if item.city:
-        data["locationCreated"] = {"@type": "Place", "name": item.city}
+        data["locationCreated"] = {"@type": "Place", "name": item.place}
     if item.year:
         data["dateCreated"] = str(item.year)
     urls = [request.build_absolute_uri(img.image.url) for img in images]
@@ -225,13 +253,13 @@ def article(request, item, site):
     i = ids(request)
     data = {
         "@type": "Article",
-        "headline": item.title,
-        "description": item.meta_description or item.summary,
+        "headline": item.tr.title,
+        "description": item.own("meta_description") or item.tr.summary,
         "url": request.build_absolute_uri(item.get_absolute_url()),
         "mainEntityOfPage": request.build_absolute_uri(item.get_absolute_url()),
         "datePublished": item.created.isoformat(),
         "dateModified": item.updated.isoformat(),
-        "inLanguage": "az",
+        "inLanguage": get_language(),
         "author": {"@id": i["person"]},
         "publisher": {"@id": i["business"]},
         "image": request.build_absolute_uri(item.cover.url) if item.cover else site_image(request, site),
@@ -244,7 +272,7 @@ def gallery(request, photos):
         return None
     return {
         "@type": "ImageGallery",
-        "name": "Elektrik işləri — foto qalereya",
+        "name": _("Elektrik işləri — foto qalereya"),
         "url": request.build_absolute_uri(),
         "image": [
             {"@type": "ImageObject", "contentUrl": request.build_absolute_uri(p["image"].url), "caption": p["alt"]}
@@ -266,7 +294,7 @@ def item_list(request, name, items):
             {
                 "@type": "ListItem",
                 "position": n,
-                "name": str(obj),
+                "name": obj.label,
                 "url": request.build_absolute_uri(obj.get_absolute_url()),
             }
             for n, obj in enumerate(items, 1)

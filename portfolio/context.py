@@ -1,15 +1,18 @@
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
+
 from .models import Area, Service, SiteSettings, SocialLink
 
 NAV = [
-    ("home", "Ana səhifə"),
-    ("services", "Xidmətlər"),
-    ("projects", "Layihələr"),
-    ("gallery", "Qalereya"),
-    ("articles", "Məsləhətlər"),
-    ("about", "Haqqında"),
-    ("contact", "Əlaqə"),
+    ("home", _("Ana səhifə")),
+    ("services", _("Xidmətlər")),
+    ("projects", _("Layihələr")),
+    ("gallery", _("Qalereya")),
+    ("articles", _("Məsləhətlər")),
+    ("about", _("Haqqında")),
+    ("contact", _("Əlaqə")),
 ]
-MORE = [("areas", "Xidmət əraziləri"), ("faq", "Suallar"), ("social", "Sosial media")]
+MORE = [("areas", _("Xidmət əraziləri")), ("faq", _("Suallar")), ("social", _("Sosial media"))]
 SECTIONS = {"project": "projects", "service": "services", "article": "articles", "area": "areas"}
 
 
@@ -18,13 +21,16 @@ def site(request):
         return {}
     match = request.resolver_match
     current = match.url_name if match else ""
+    areas = list(Area.objects.filter(published=True))
     return {
         "site": SiteSettings.load(),
         "socials": list(SocialLink.objects.all()),
         "nav": NAV,
         "nav_more": MORE,
         "section": SECTIONS.get(current, current),
-        "all_areas": list(Area.objects.filter(published=True)),
+        "all_areas": areas,
         "all_services": list(Service.objects.all()),
-        "canonical": request.build_absolute_uri(request.path),
+        "area_names": ", ".join(a.tr.name for a in areas),
+        "area_places": ", ".join(a.place for a in areas),
+        "lang": get_language(),
     }

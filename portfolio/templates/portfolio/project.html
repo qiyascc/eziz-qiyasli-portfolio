@@ -1,16 +1,16 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% include "portfolio/_crumbs.html" %}
-    <h1 class="page-title page-title-sm"><span class="line"><span>{{ project.title }}</span></span></h1>
-    {% if project.summary %}<p class="lead reveal">{{ project.summary }}</p>{% endif %}
+    <h1 class="page-title page-title-sm">{% lines project.tr.title %}</h1>
+    {% if project.tr.summary %}<p class="lead reveal">{{ project.tr.summary }}</p>{% endif %}
     <dl class="facts mono reveal">
-      {% if project.city %}<div><dt>Yer</dt><dd>{% if area %}<a href="{{ area.get_absolute_url }}" class="link">{{ project.city }}</a>{% else %}{{ project.city }}{% endif %}</dd></div>{% endif %}
-      {% if project.year %}<div><dt>İl</dt><dd>{{ project.year }}</dd></div>{% endif %}
-      {% if project.client %}<div><dt>Sifarişçi</dt><dd>{{ project.client }}</dd></div>{% endif %}
-      {% if project.duration %}<div><dt>Müddət</dt><dd>{{ project.duration }}</dd></div>{% endif %}
-      {% if project.category %}<div><dt>Növ</dt><dd>{{ project.category }}</dd></div>{% endif %}
+      {% if project.city %}<div><dt>{% translate "Yer" %}</dt><dd>{% if area %}<a href="{{ area.get_absolute_url }}" class="link">{{ project.place }}</a>{% else %}{{ project.place }}{% endif %}</dd></div>{% endif %}
+      {% if project.year %}<div><dt>{% translate "İl" %}</dt><dd>{{ project.year }}</dd></div>{% endif %}
+      {% if project.client %}<div><dt>{% translate "Sifarişçi" %}</dt><dd>{{ project.client }}</dd></div>{% endif %}
+      {% if project.duration %}<div><dt>{% translate "Müddət" %}</dt><dd>{{ project.tr.duration }}</dd></div>{% endif %}
+      {% if project.category %}<div><dt>{% translate "Növ" %}</dt><dd>{{ project.category.tr.name }}</dd></div>{% endif %}
     </dl>
   </div>
 </section>
@@ -20,12 +20,12 @@
 <section class="sec">
   <div class="wrap detail">
     <div class="detail-text reveal">
-      <h2 class="tag">( təsvir )</h2>
-      {% for p in paragraphs %}<p class="body">{{ p|linebreaksbr }}</p>{% empty %}<p class="body muted">Təsvir əlavə olunmayıb.</p>{% endfor %}
+      <h2 class="tag">{% translate "( təsvir )" %}</h2>
+      {% for p in paragraphs %}<p class="body">{{ p|linebreaksbr }}</p>{% empty %}<p class="body muted">{% translate "Təsvir əlavə olunmayıb." %}</p>{% endfor %}
     </div>
     {% if project.scope_items %}
     <div class="detail-scope reveal">
-      <h2 class="tag">( görülən işlər )</h2>
+      <h2 class="tag">{% translate "( görülən işlər )" %}</h2>
       <ul class="scope">{% for s in project.scope_items %}<li><span class="mono">{{ forloop.counter|pad }}</span>{{ s }}</li>{% endfor %}</ul>
     </div>
     {% endif %}
@@ -34,17 +34,17 @@
 {% if images %}
 <section class="sec sec-top0">
   <div class="wrap">
-    <h2 class="tag reveal">( fotolar / {{ images|length|pad }} )</h2>
+    <h2 class="tag reveal">{% blocktranslate with n=images|length|pad %}( fotolar / {{ n }} ){% endblocktranslate %}</h2>
     <div class="masonry" data-lightbox>
-      {% for i in images %}<a href="{{ i.image|thumb_url:2000 }}" class="m-item reveal" data-caption="{{ i.caption }}">{% img i.image i.alt "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 30vw" %}{% if i.caption %}<span class="m-cap mono">{{ i.caption }}</span>{% endif %}</a>{% endfor %}
+      {% for i in images %}<a href="{{ i.image|thumb_url:2000 }}" class="m-item reveal" data-caption="{{ i.tr.caption }}">{% img i.image i.alt "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 30vw" %}{% if i.caption %}<span class="m-cap mono">{{ i.tr.caption }}</span>{% endif %}</a>{% endfor %}
     </div>
   </div>
 </section>
 {% endif %}
 <section class="sec sec-tight">
   <div class="wrap">
-    <p class="body reveal">{% if area %}<a href="{{ area.get_absolute_url }}" class="link accent-link">{{ area.locative }} elektrik ustası</a> · {% endif %}<a href="{% url 'services' %}" class="link accent-link">Elektrik ustası xidmətləri</a></p>
-    {% if next %}<a href="{% url 'project' next.0 %}" class="next reveal"><span class="tag">( növbəti layihə )</span><span class="next-title">{{ next.1 }} <span class="accent">&rarr;</span></span></a>{% endif %}
+    <p class="body reveal">{% if area %}<a href="{{ area.get_absolute_url }}" class="link accent-link">{{ area.heading }}</a> · {% endif %}<a href="{% url 'services' %}" class="link accent-link">{% translate "Elektrik ustası xidmətləri" %}</a></p>
+    {% if next %}<a href="{{ next.get_absolute_url }}" class="next reveal"><span class="tag">{% translate "( növbəti layihə )" %}</span><span class="next-title">{{ next.tr.title }} <span class="accent">&rarr;</span></span></a>{% endif %}
   </div>
 </section>
 {% endblock %}

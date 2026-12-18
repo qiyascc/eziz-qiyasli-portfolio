@@ -1,10 +1,10 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% include "portfolio/_crumbs.html" %}
-    <h1 class="page-title"><span class="line"><span>Suallar və</span></span> <span class="line"><span class="accent">cavablar.</span></span></h1>
-    <p class="lead reveal">Elektrik ustası çağırmazdan əvvəl ən çox soruşulanlar.</p>
+    <h1 class="page-title">{% lines _("Suallar və|cavablar.") %}</h1>
+    <p class="lead reveal">{% translate "Elektrik ustası çağırmazdan əvvəl ən çox soruşulanlar." %}</p>
   </div>
 </section>
 <section class="sec sec-top0">

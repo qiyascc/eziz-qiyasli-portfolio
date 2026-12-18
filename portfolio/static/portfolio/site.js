@@ -132,7 +132,8 @@
   if (groups.length) {
     const lb = document.createElement('div');
     lb.className = 'lightbox';
-    lb.innerHTML = '<button class="lb-btn lb-close" aria-label="Bağla">&times;</button><button class="lb-btn lb-prev" aria-label="Əvvəlki">&larr;</button><img alt=""><p></p><button class="lb-btn lb-next" aria-label="Növbəti">&rarr;</button>';
+    const t = root.lang === 'ru' ? ['Закрыть', 'Предыдущее', 'Следующее'] : ['Bağla', 'Əvvəlki', 'Növbəti'];
+    lb.innerHTML = `<button class="lb-btn lb-close" aria-label="${t[0]}">&times;</button><button class="lb-btn lb-prev" aria-label="${t[1]}">&larr;</button><img alt=""><p></p><button class="lb-btn lb-next" aria-label="${t[2]}">&rarr;</button>`;
     body.appendChild(lb);
     const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
     let items = [], idx = 0;

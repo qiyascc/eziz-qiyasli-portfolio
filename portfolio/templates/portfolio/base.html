@@ -1,5 +1,5 @@
-{% load static ui %}<!doctype html>
-<html lang="az" class="no-js">
+{% load static i18n ui %}<!doctype html>
+<html lang="{{ lang }}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,24 +8,25 @@
 <meta name="description" content="{{ seo.description }}">
 <meta name="keywords" content="{{ seo.keywords }}">
 <meta name="robots" content="{{ seo.robots }}">
-<meta name="author" content="{{ site.name }}">
+<meta name="author" content="{{ site.tr.name }}">
 <link rel="canonical" href="{{ canonical }}">
-<link rel="alternate" hreflang="az" href="{{ canonical }}">
-<link rel="alternate" hreflang="x-default" href="{{ canonical }}">
-<meta name="geo.region" content="AZ">
+{% for code, url in alternates %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+{% endfor %}{% if x_default %}<link rel="alternate" hreflang="x-default" href="{{ x_default }}">
+{% endif %}<meta name="geo.region" content="AZ">
 {% if site.base_city %}<meta name="geo.placename" content="{{ site.base_city }}">{% endif %}
 {% if site.latitude and site.longitude %}<meta name="geo.position" content="{{ site.latitude }};{{ site.longitude }}"><meta name="ICBM" content="{{ site.latitude }}, {{ site.longitude }}">{% endif %}
 {% if site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
 {% if site.bing_verification %}<meta name="msvalidate.01" content="{{ site.bing_verification }}">{% endif %}
 {% if site.yandex_verification %}<meta name="yandex-verification" content="{{ site.yandex_verification }}">{% endif %}
 <meta property="og:type" content="{{ seo.type }}">
-<meta property="og:locale" content="az_AZ">
-<meta property="og:site_name" content="{{ site.name }} — {{ site.role }}">
+<meta property="og:locale" content="{{ seo.locale }}">
+{% for locale in seo.other_locales %}<meta property="og:locale:alternate" content="{{ locale }}">
+{% endfor %}<meta property="og:site_name" content="{{ site.tr.name }} — {{ site.tr.role }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:title" content="{{ seo.title }}">
 <meta property="og:description" content="{{ seo.description }}">
 <meta property="og:image" content="{{ seo.image }}">
-<meta property="og:image:alt" content="{{ site.name }} — {{ site.role }}">
+<meta property="og:image:alt" content="{{ site.tr.name }} — {{ site.tr.role }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ seo.title }}">
 <meta name="twitter:description" content="{{ seo.description }}">
@@ -38,7 +39,7 @@
 <link rel="apple-touch-icon" href="{% static 'portfolio/apple-touch-icon.png' %}">
 <link rel="manifest" href="{% url 'manifest' %}">
 <link rel="preload" href="{% static 'portfolio/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{% static 'portfolio/fonts/geist-latin-ext.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% if lang == 'ru' %}{% static 'portfolio/fonts/geist-cyrillic.woff2' %}{% else %}{% static 'portfolio/fonts/geist-latin-ext.woff2' %}{% endif %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'portfolio/fonts.css' %}">
 <link rel="stylesheet" href="{% static 'portfolio/site.css' %}">
 <script type="application/ld+json">{{ ld }}</script>
@@ -46,34 +47,38 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.analytics_id|escapejs }}');</script>{% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-<a class="sr-only" href="#main">Məzmuna keç</a>
+<a class="sr-only" href="#main">{% translate "Məzmuna keç" %}</a>
 
 <div class="loader" aria-hidden="true">
-  <div class="loader-name">{{ site.name }}</div>
+  <div class="loader-name">{{ site.tr.name }}</div>
   <div class="loader-bar"><i></i></div>
   <div class="loader-pct mono"><span>0</span>%</div>
 </div>
 
 <header class="top">
   <div class="wrap top-in">
-    <a href="{% url 'home' %}" class="brand" aria-label="{{ site.name }} — {{ site.role }}">{% icon 'bolt' 18 %}<span>{{ site.name }}</span></a>
-    <nav class="top-nav mono" aria-label="Əsas menyu">
+    <a href="{% url 'home' %}" class="brand" aria-label="{{ site.tr.name }} — {{ site.tr.role }}">{% icon 'bolt' 18 %}<span>{{ site.tr.name }}</span></a>
+    <nav class="top-nav mono" aria-label="{% translate 'Əsas menyu' %}">
       {% for key, label in nav %}{% if not forloop.first %}<a href="{% url key %}"{% if section == key %} class="on" aria-current="page"{% endif %}>{{ label }}</a>{% endif %}{% endfor %}
     </nav>
-    <button class="menu-btn mono" aria-expanded="false" aria-controls="menu"><span>Menyu</span><i></i></button>
+    <div class="top-side mono">
+      {% for l in switch %}<a href="{{ l.url }}" class="lang" hreflang="{{ l.code }}" title="{{ l.native }}">{{ l.code|upper }}</a>{% endfor %}
+      <button class="menu-btn mono" aria-expanded="false" aria-controls="menu"><span>{% translate "Menyu" %}</span><i></i></button>
+    </div>
   </div>
 </header>
 
 <div class="menu" id="menu" hidden>
   <div class="wrap menu-in">
-    <nav class="menu-nav" aria-label="Menyu">
+    <nav class="menu-nav" aria-label="{% translate 'Menyu' %}">
       {% for key, label in nav %}
       <a href="{% url key %}" class="menu-link"><span class="mono">{{ forloop.counter|pad }}</span>{{ label }}</a>
       {% endfor %}
     </nav>
     <div class="menu-meta mono">
-      {% if site.available %}<p class="tag"><span class="dot"></span> Yeni sifarişlər qəbul olunur</p>{% endif %}
+      {% if site.available %}<p class="tag"><span class="dot"></span> {% translate "Yeni sifarişlər qəbul olunur" %}</p>{% endif %}
       {% for key, label in nav_more %}<a href="{% url key %}">{{ label }}</a>{% endfor %}
+      {% for l in switch %}<a href="{{ l.url }}" hreflang="{{ l.code }}">{{ l.name }}</a>{% endfor %}
       {% if site.phone %}<a href="tel:{{ site.phone_link }}">{{ site.phone }}</a>{% endif %}
       {% for s in socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.get_platform_display|lower }} &#8599;</a>{% endfor %}
     </div>
@@ -85,42 +90,43 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-cta reveal">
-      <p class="tag">( əlaqə )</p>
-      <a href="{% url 'contact' %}" class="foot-big">İşiniz var?<br><span class="accent">Danışaq &rarr;</span></a>
+      <p class="tag">{% translate "( əlaqə )" %}</p>
+      <a href="{% url 'contact' %}" class="foot-big">{% translate "İşiniz var?" %}<br><span class="accent">{% translate "Danışaq" %} &rarr;</span></a>
     </div>
     <div class="foot-grid mono">
       <div>
-        <p class="tag">Usta</p>
-        <p><a href="{% url 'about' %}">{{ site.name }}</a><br>{{ site.role }} · {{ site.location }}</p>
+        <p class="tag">{% translate "Usta" %}</p>
+        <p><a href="{% url 'about' %}">{{ site.tr.name }}</a><br>{{ site.tr.role }} · {{ site.tr.location }}</p>
         {% if site.phone %}<p><a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></p>{% endif %}
         {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
-        {% if site.working_hours %}<p>{{ site.working_hours }}</p>{% endif %}
+        {% if site.working_hours %}<p>{{ site.tr.working_hours }}</p>{% endif %}
       </div>
       <div>
-        <p class="tag">Xidmətlər</p>
-        {% for s in all_services %}<p><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></p>{% endfor %}
+        <p class="tag">{% translate "Xidmətlər" %}</p>
+        {% for s in all_services %}<p><a href="{{ s.get_absolute_url }}">{{ s.tr.title }}</a></p>{% endfor %}
       </div>
       <div>
-        <p class="tag">Elektrik ustası</p>
-        {% for a in all_areas %}<p><a href="{{ a.get_absolute_url }}">{{ a.locative }} elektrik ustası</a></p>{% endfor %}
-        <p><a href="{% url 'areas' %}">Azərbaycanda elektrik ustası</a></p>
+        <p class="tag">{% translate "Elektrik ustası" %}</p>
+        {% for a in all_areas %}<p><a href="{{ a.get_absolute_url }}">{{ a.heading }}</a></p>{% endfor %}
+        <p><a href="{% url 'areas' %}">{% translate "Azərbaycanda elektrik ustası" %}</a></p>
       </div>
       <div>
-        <p class="tag">Sayt</p>
-        <p><a href="{% url 'projects' %}">Layihələr</a></p>
-        <p><a href="{% url 'gallery' %}">Qalereya</a></p>
-        <p><a href="{% url 'articles' %}">Məsləhətlər</a></p>
-        <p><a href="{% url 'faq' %}">Suallar</a></p>
-        <p><a href="{% url 'social' %}">Sosial media</a></p>
+        <p class="tag">{% translate "Sayt" %}</p>
+        <p><a href="{% url 'projects' %}">{% translate "Layihələr" %}</a></p>
+        <p><a href="{% url 'gallery' %}">{% translate "Qalereya" %}</a></p>
+        <p><a href="{% url 'articles' %}">{% translate "Məsləhətlər" %}</a></p>
+        <p><a href="{% url 'faq' %}">{% translate "Suallar" %}</a></p>
+        <p><a href="{% url 'social' %}">{% translate "Sosial media" %}</a></p>
+        {% for l in switch %}<p><a href="{{ l.url }}" hreflang="{{ l.code }}">{{ l.name }}</a></p>{% endfor %}
         {% for s in socials %}<p><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.get_platform_display }} &#8599;</a></p>{% endfor %}
       </div>
     </div>
-    <div class="foot-base mono"><span>&copy; {% now "Y" %} {{ site.name }} — {{ site.role|lower }}</span><a href="#main" class="to-top">yuxarı &uarr;</a></div>
+    <div class="foot-base mono"><span>&copy; {% now "Y" %} {{ site.tr.name }} — {{ site.tr.role|lower }}</span><a href="#main" class="to-top">{% translate "yuxarı" %} &uarr;</a></div>
   </div>
 </footer>
 
 {% if site.whatsapp %}
-<a class="wa-float" href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" aria-label="WhatsApp ilə yaz">{% icon 'whatsapp' 24 %}</a>
+<a class="wa-float" href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" aria-label="{% translate 'WhatsApp ilə yaz' %}">{% icon 'whatsapp' 24 %}</a>
 {% endif %}
 
 <script src="{% static 'portfolio/lenis.min.js' %}" defer></script>

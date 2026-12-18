@@ -1,0 +1,493 @@
+# Russian interface text. Message ids are the Azerbaijani originals.
+msgid ""
+msgstr ""
+"Project-Id-Version: eziz-qiyasli-portfolio\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Ana səhifə"
+msgstr "Главная"
+
+msgid "Xidmətlər"
+msgstr "Услуги"
+
+msgid "Layihələr"
+msgstr "Проекты"
+
+msgid "Qalereya"
+msgstr "Галерея"
+
+msgid "Məsləhətlər"
+msgstr "Советы"
+
+msgid "Haqqında"
+msgstr "О мастере"
+
+msgid "Əlaqə"
+msgstr "Контакты"
+
+msgid "Xidmət əraziləri"
+msgstr "Районы работ"
+
+msgid "Suallar"
+msgstr "Вопросы"
+
+msgid "Sosial media"
+msgstr "Соцсети"
+
+msgid "Adınız"
+msgstr "Ваше имя"
+
+msgid "E-poçt (istəyə görə)"
+msgstr "E-mail (необязательно)"
+
+msgid "Hansı iş lazımdır? Ünvan, həcm, vaxt…"
+msgstr "Какая работа нужна? Адрес, объём, сроки…"
+
+#, python-format
+msgid "%(place)s elektrik ustası"
+msgstr "Электрик %(place)s"
+
+#, python-format
+msgid "%(place)s|elektrik ustası."
+msgstr "Электрик|%(place)s."
+
+#, python-format
+msgid "%(title)s — elektrik işləri"
+msgstr "%(title)s — электромонтажные работы"
+
+msgid "Elektrik ustası Əziz Qiyaslı — iş prosesi"
+msgstr "Электрик Азиз Гияслы — рабочий процесс"
+
+msgid "Azərbaycan"
+msgstr "Азербайджан"
+
+msgid "Elektrik xidmətləri"
+msgstr "Услуги электрика"
+
+msgid "Elektrik ustası"
+msgstr "Электрик"
+
+#, python-format
+msgid "%(place)s elektrik xidmətləri"
+msgstr "Услуги электрика %(place)s"
+
+msgid "Elektrik işləri — foto qalereya"
+msgstr "Работы электрика — фотогалерея"
+
+msgid "Burada işıq|yoxdur."
+msgstr "Здесь света|нет."
+
+msgid "Ana səhifəyə qayıt"
+msgstr "Вернуться на главную"
+
+msgid "Səhifə yolu"
+msgstr "Путь по сайту"
+
+msgid "Usta çağır"
+msgstr "Вызвать мастера"
+
+msgid "( boşdur )"
+msgstr "( пусто )"
+
+msgid "Layihələr tezliklə əlavə olunacaq."
+msgstr "Проекты скоро появятся."
+
+#, python-format
+msgid "%(name)s kimdir?"
+msgstr "Кто такой %(name)s?"
+
+#, python-format
+msgid "%(name)s — Azərbaycanda yaşayış evləri, mənzillər, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən elektrik ustasıdır. Əsas iş əraziləri %(areas)s, lakin layihədən asılı olaraq ölkənin digər şəhər və rayonlarına da gedir."
+msgstr "%(name)s — электрик, который выполняет электромонтажные работы в жилых домах, квартирах, офисах, магазинах и на промышленных объектах в Азербайджане. Основные районы работы — %(areas)s, но в зависимости от проекта он выезжает и в другие города и районы страны."
+
+msgid "Hər obyektdə iş eyni ardıcıllıqla qurulur: əvvəlcə yük və ehtiyac müəyyən edilir, sonra xətlər və panel planlanır, montaj səliqə ilə aparılır və sonda bütün sistem yoxlanılaraq təhvil verilir."
+msgstr "На каждом объекте работа строится в одном порядке: сначала определяются нагрузка и потребности, затем планируются линии и щит, монтаж выполняется аккуратно, а в конце вся система проверяется и сдаётся."
+
+msgid "Hansı işləri görür?"
+msgstr "Какие работы выполняет?"
+
+msgid "Harada işləyir?"
+msgstr "Где работает?"
+
+msgid "və"
+msgstr "и"
+
+msgid "Azərbaycanın digər əraziləri"
+msgstr "другие районы Азербайджана"
+
+#, python-format
+msgid "Tamamlanmış %(n)s layihəyə baxın"
+msgstr "Выполненные проекты: %(n)s — смотреть"
+
+#, python-format
+msgid "%(name)s — elektrik ustası"
+msgstr "%(name)s — электрик"
+
+#, python-format
+msgid "( %(place)s xidmətlər )"
+msgstr "( услуги %(place)s )"
+
+#, python-format
+msgid "( %(name)s və ətrafı )"
+msgstr "( %(name)s и окрестности )"
+
+msgid "( layihələr )"
+msgstr "( проекты )"
+
+msgid "hamısı"
+msgstr "все"
+
+#, python-format
+msgid "%(place)s görülən <span class=\"muted\">işlər</span>"
+msgstr "Работы <span class=\"muted\">%(place)s</span>"
+
+msgid "( suallar )"
+msgstr "( вопросы )"
+
+#, python-format
+msgid "%(place)s elektrik ustası <span class=\"muted\">— suallar</span>"
+msgstr "Электрик %(place)s <span class=\"muted\">— вопросы</span>"
+
+msgid "( digər ərazilər )"
+msgstr "( другие районы )"
+
+msgid "Digər ərazilər"
+msgstr "Другие районы"
+
+msgid "Azərbaycanda elektrik ustası"
+msgstr "Электрик в Азербайджане"
+
+msgid "Azərbaycanda|elektrik ustası."
+msgstr "Электрик|в Азербайджане."
+
+#, python-format
+msgid "%(name)s %(places)s və layihədən asılı olaraq Azərbaycanın digər şəhər və rayonlarında elektrik işləri görür."
+msgstr "%(name)s выполняет электромонтажные работы %(places)s, а в зависимости от проекта — и в других городах и районах Азербайджана."
+
+msgctxt "heading"
+msgid "Azərbaycanın digər əraziləri"
+msgstr "Другие районы Азербайджана"
+
+msgid "Siyahıda olmayan şəhər və rayonlardakı obyektlər üçün də müraciət edə bilərsiniz. İşin həcmi və ünvanı haqqında məlumat göndərin — iş qrafikinə uyğun olaraq sizə cavab veriləcək."
+msgstr "Можно обратиться и по объектам в городах и районах, которых нет в списке. Отправьте информацию об объёме и адресе работы — вам ответят с учётом графика работ."
+
+msgid "Hansı elektrik işləri görülür?"
+msgstr "Какие электромонтажные работы выполняются?"
+
+msgid "( xidmətlər )"
+msgstr "( услуги )"
+
+msgid "( digər yazılar )"
+msgstr "( другие статьи )"
+
+msgid "Ustadan|məsləhətlər."
+msgstr "Советы|электрика."
+
+msgid "Elektrik haqqında sadə dillə: nə vaxt özünüz yoxlaya bilərsiniz, nə vaxt usta çağırmaq lazımdır."
+msgstr "Об электрике простым языком: когда можно проверить самому, а когда нужно вызывать мастера."
+
+msgid "Yazılar tezliklə əlavə olunacaq."
+msgstr "Статьи скоро появятся."
+
+msgid "Məzmuna keç"
+msgstr "Перейти к содержимому"
+
+msgid "Əsas menyu"
+msgstr "Основное меню"
+
+msgid "Menyu"
+msgstr "Меню"
+
+msgid "Yeni sifarişlər qəbul olunur"
+msgstr "Новые заказы принимаются"
+
+msgid "( əlaqə )"
+msgstr "( контакты )"
+
+msgid "İşiniz var?"
+msgstr "Есть работа?"
+
+msgid "Danışaq"
+msgstr "Обсудим"
+
+msgid "Usta"
+msgstr "Мастер"
+
+msgid "Sayt"
+msgstr "Сайт"
+
+msgid "yuxarı"
+msgstr "наверх"
+
+msgid "WhatsApp ilə yaz"
+msgstr "Написать в WhatsApp"
+
+msgid "Elektrik ustası|çağır."
+msgstr "Вызвать|электрика."
+
+msgid "Zəng edin, WhatsApp-a yazın və ya formanı doldurun — işin ünvanı və həcmini qeyd edin."
+msgstr "Позвоните, напишите в WhatsApp или заполните форму — укажите адрес и объём работы."
+
+msgid "Telefon"
+msgstr "Телефон"
+
+msgid "E-poçt"
+msgstr "E-mail"
+
+msgid "Xidmət ərazisi"
+msgstr "Район работ"
+
+msgid "İş saatları"
+msgstr "Часы работы"
+
+msgid "Ad"
+msgstr "Имя"
+
+msgid "Mesaj"
+msgstr "Сообщение"
+
+msgid "Bu xananı düzgün doldurun."
+msgstr "Заполните это поле правильно."
+
+msgid "Göndər"
+msgstr "Отправить"
+
+msgid "Suallar və|cavablar."
+msgstr "Вопросы и|ответы."
+
+msgid "Elektrik ustası çağırmazdan əvvəl ən çox soruşulanlar."
+msgstr "То, о чём чаще всего спрашивают перед вызовом электрика."
+
+msgid "Elektrik işləri —|qalereya."
+msgstr "Работы электрика —|галерея."
+
+msgid "İş prosesi, paylayıcı panellər, montaj və təhvil anları."
+msgstr "Рабочий процесс, распределительные щиты, монтаж и сдача объектов."
+
+msgid "Fotolar tezliklə əlavə olunacaq."
+msgstr "Фото скоро появятся."
+
+msgid "İşığı yandır"
+msgstr "Включить свет"
+
+msgid "Layihələrə bax"
+msgstr "Смотреть проекты"
+
+msgid "Söndür"
+msgstr "Выключить"
+
+msgid "aşağı"
+msgstr "вниз"
+
+msgid "( 01 / haqqında )"
+msgstr "( 01 / о мастере )"
+
+msgid "Keyfiyyətli elektrik işləri, <span class=\"muted\">etibarlı usta.</span>"
+msgstr "Качественный электромонтаж, <span class=\"muted\">надёжный мастер.</span>"
+
+#, python-format
+msgid "%(name)s — %(where)s və Azərbaycanın digər bölgələrində yaşayış evləri, mənzillər, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən elektrik ustasıdır."
+msgstr "%(name)s — электрик, который выполняет электромонтажные работы в жилых домах, квартирах, офисах, магазинах и на промышленных объектах: %(where)s и другие регионы Азербайджана."
+
+msgid "Yeni xətlərin çəkilməsindən paylayıcı panelin yığılmasına, işıqlandırmadan nasazlığın tapılmasına qədər hər işdə əsas qayda eynidir: təhlükəsizlik, səliqə və vaxtında təhvil."
+msgstr "От прокладки новых линий до сборки распределительного щита, от освещения до поиска неисправности — главное правило одно: безопасность, аккуратность и сдача в срок."
+
+#, python-format
+msgid "%(name)s haqqında ətraflı"
+msgstr "%(name)s — подробнее о мастере"
+
+msgid "( rəqəmlərlə )"
+msgstr "( в цифрах )"
+
+msgid "( 02 / xidmətlər )"
+msgstr "( 02 / услуги )"
+
+msgid "bütün xidmətlər"
+msgstr "все услуги"
+
+msgid "Elektrik ustası <span class=\"muted\">xidmətləri</span>"
+msgstr "Услуги <span class=\"muted\">электрика</span>"
+
+msgid "( 03 / ərazilər )"
+msgstr "( 03 / районы )"
+
+#, python-format
+msgid "%(where)s — <span class=\"muted\">usta sizə yaxındır</span>"
+msgstr "%(where)s — <span class=\"muted\">мастер рядом с вами</span>"
+
+msgid "( 04 / seçilmiş işlər )"
+msgstr "( 04 / избранные работы )"
+
+msgid "bütün layihələr"
+msgstr "все проекты"
+
+msgid "Görülən <span class=\"muted\">elektrik layihələri</span>"
+msgstr "Выполненные <span class=\"muted\">проекты</span>"
+
+msgid "( 05 / qalereya )"
+msgstr "( 05 / галерея )"
+
+msgid "bütün fotolar"
+msgstr "все фото"
+
+msgid "Obyektlərdən <span class=\"muted\">kadrlar</span>"
+msgstr "Кадры <span class=\"muted\">с объектов</span>"
+
+msgid "( 06 / suallar )"
+msgstr "( 06 / вопросы )"
+
+msgid "Tez-tez verilən <span class=\"muted\">suallar</span>"
+msgstr "Частые <span class=\"muted\">вопросы</span>"
+
+msgid "Bütün suallar"
+msgstr "Все вопросы"
+
+msgid "( 07 / məsləhətlər )"
+msgstr "( 07 / советы )"
+
+msgid "Ustadan <span class=\"muted\">məsləhətlər</span>"
+msgstr "Советы <span class=\"muted\">электрика</span>"
+
+msgid "Yer"
+msgstr "Место"
+
+msgid "İl"
+msgstr "Год"
+
+msgid "Sifarişçi"
+msgstr "Заказчик"
+
+msgid "Müddət"
+msgstr "Срок"
+
+msgid "Növ"
+msgstr "Тип"
+
+msgid "( təsvir )"
+msgstr "( описание )"
+
+msgid "Təsvir əlavə olunmayıb."
+msgstr "Описание не добавлено."
+
+msgid "( görülən işlər )"
+msgstr "( выполненные работы )"
+
+#, python-format
+msgid "( fotolar / %(n)s )"
+msgstr "( фото / %(n)s )"
+
+msgid "Elektrik ustası xidmətləri"
+msgstr "Услуги электрика"
+
+msgid "( növbəti layihə )"
+msgstr "( следующий проект )"
+
+msgid "Elektrik|layihələri."
+msgstr "Проекты|электрика."
+
+msgid "Azərbaycanın müxtəlif şəhər və rayonlarında tamamlanmış elektrik işləri."
+msgstr "Электромонтажные работы, выполненные в разных городах и районах Азербайджана."
+
+msgid "Kateqoriyalar"
+msgstr "Категории"
+
+msgid "Hamısı"
+msgstr "Все"
+
+msgid "Layihə"
+msgstr "Проект"
+
+msgid "( ərazilər )"
+msgstr "( районы )"
+
+msgid "( digər xidmətlər )"
+msgstr "( другие услуги )"
+
+#, python-format
+msgid "%(title)s <span class=\"muted\">haqqında suallar</span>"
+msgstr "%(title)s <span class=\"muted\">— вопросы</span>"
+
+msgid "Elektrik ustası|xidmətləri."
+msgstr "Услуги|электрика."
+
+#, python-format
+msgid "Montajdan təmirə qədər bütün elektrik işləri — %(areas)s və Azərbaycanın digər əraziləri."
+msgstr "Все электромонтажные работы, от монтажа до ремонта, — %(areas)s и другие районы Азербайджана."
+
+msgid "sosial mediada."
+msgstr "в соцсетях."
+
+msgid "Yeni işlər, qısa videolar və məsləhətlər — buradan."
+msgstr "Новые работы, короткие видео и советы — здесь."
+
+msgid "Zəng"
+msgstr "Позвонить"
+
+msgid "Hesablar tezliklə əlavə olunacaq."
+msgstr "Аккаунты скоро появятся."
+
+msgid "haqqinda/"
+msgstr "o-mastere/"
+
+msgid "xidmetler/"
+msgstr "uslugi/"
+
+msgid "xidmetler/<slug:slug>/"
+msgstr "uslugi/<slug:slug>/"
+
+msgid "elektrik-ustasi/"
+msgstr "elektrik/"
+
+msgid "elektrik-ustasi/<slug:slug>/"
+msgstr "elektrik/<slug:slug>/"
+
+msgid "layiheler/"
+msgstr "proekty/"
+
+msgid "layiheler/<slug:slug>/"
+msgstr "proekty/<slug:slug>/"
+
+msgid "qalereya/"
+msgstr "galereya/"
+
+msgid "meslehetler/"
+msgstr "sovety/"
+
+msgid "meslehetler/<slug:slug>/"
+msgstr "sovety/<slug:slug>/"
+
+msgid "suallar/"
+msgstr "voprosy/"
+
+msgid "sosial/"
+msgstr "sotsseti/"
+
+msgid "elaqe/"
+msgstr "kontakty/"
+
+msgid "tamamlanmış layihə"
+msgstr "выполненных проектов"
+
+msgid "şəhər və rayon"
+msgstr "города и районы"
+
+msgid "il təcrübə"
+msgstr "лет опыта"
+
+msgid "foto qalereyada"
+msgstr "фото в галерее"
+
+msgid "Elektrik layihələri"
+msgstr "Проекты электрика"
+
+msgid "Elektrik məsləhətləri"
+msgstr "Советы электрика"
+
+msgid "Mesajınız göndərildi. Tezliklə sizinlə əlaqə saxlanılacaq."
+msgstr "Ваше сообщение отправлено. С вами свяжутся в ближайшее время."

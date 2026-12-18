@@ -1,23 +1,23 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% include "portfolio/_crumbs.html" %}
-    <h1 class="page-title"><span class="line"><span>{{ area.locative }}</span></span> <span class="line"><span class="accent">elektrik ustası.</span></span></h1>
-    <p class="lead reveal">{{ area.intro }}</p>
+    <h1 class="page-title">{% lines area.heading_lines %}</h1>
+    <p class="lead reveal">{{ area.tr.intro }}</p>
     {% include "portfolio/_cta.html" %}
   </div>
 </section>
 <section class="sec sec-top0">
   <div class="wrap detail">
     <article class="prose reveal">
-      {{ area.body|rich }}
+      {{ area.tr.body|rich }}
     </article>
     <aside class="side reveal">
-      <p class="tag">( {{ area.locative|lower }} xidmətlər )</p>
-      <ul class="scope">{% for s in services %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ s.get_absolute_url }}" class="link">{{ s.title }}</a></li>{% endfor %}</ul>
+      <p class="tag">{% blocktranslate with place=area.place %}( {{ place }} xidmətlər ){% endblocktranslate %}</p>
+      <ul class="scope">{% for s in services %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ s.get_absolute_url }}" class="link">{{ s.tr.title }}</a></li>{% endfor %}</ul>
       {% if area.district_items %}
-      <p class="tag side-gap">( {{ area.name }} və ətrafı )</p>
+      <p class="tag side-gap">{% blocktranslate with name=area.tr.name %}( {{ name }} və ətrafı ){% endblocktranslate %}</p>
       <p class="chips-static mono">{% for d in area.district_items %}<span class="chip">{{ d }}</span>{% endfor %}</p>
       {% endif %}
     </aside>
@@ -26,8 +26,8 @@
 {% if projects %}
 <section class="sec sec-top0">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( layihələr )</p><a href="{% url 'projects' %}" class="tag link">hamısı &rarr;</a></div>
-    <h2 class="sec-title sec-title-sm reveal">{{ area.locative }} görülən <span class="muted">işlər</span></h2>
+    <div class="sec-head reveal"><p class="tag">{% translate "( layihələr )" %}</p><a href="{% url 'projects' %}" class="tag link">{% translate "hamısı" %} &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{% blocktranslate with place=area.place %}{{ place }} görülən <span class="muted">işlər</span>{% endblocktranslate %}</h2>
     {% include "portfolio/_rows.html" with items=projects %}
   </div>
 </section>
@@ -35,7 +35,7 @@
 {% if faqs %}
 <section class="sec sec-top0">
   <div class="wrap split">
-    <div class="reveal"><p class="tag">( suallar )</p><h2 class="sec-title sec-title-sm">{{ area.locative }} elektrik ustası <span class="muted">— suallar</span></h2></div>
+    <div class="reveal"><p class="tag">{% translate "( suallar )" %}</p><h2 class="sec-title sec-title-sm">{% blocktranslate with place=area.place %}{{ place }} elektrik ustası <span class="muted">— suallar</span>{% endblocktranslate %}</h2></div>
     {% include "portfolio/_faq.html" %}
   </div>
 </section>
@@ -43,8 +43,8 @@
 {% if others %}
 <section class="sec sec-tight">
   <div class="wrap">
-    <p class="tag reveal">( digər ərazilər )</p>
-    <nav class="chips mono reveal" aria-label="Digər ərazilər">{% for a in others %}<a href="{{ a.get_absolute_url }}" class="chip">{{ a.locative }} elektrik ustası</a>{% endfor %}<a href="{% url 'areas' %}" class="chip">Azərbaycanda elektrik ustası</a></nav>
+    <p class="tag reveal">{% translate "( digər ərazilər )" %}</p>
+    <nav class="chips mono reveal" aria-label="{% translate 'Digər ərazilər' %}">{% for a in others %}<a href="{{ a.get_absolute_url }}" class="chip">{{ a.heading }}</a>{% endfor %}<a href="{% url 'areas' %}" class="chip">{% translate "Azərbaycanda elektrik ustası" %}</a></nav>
   </div>
 </section>
 {% endif %}

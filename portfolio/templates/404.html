@@ -1,10 +1,10 @@
-{% extends "portfolio/base.html" %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     <p class="tag">( 404 )</p>
-    <h1 class="page-title"><span class="line"><span>Burada işıq</span></span> <span class="line"><span class="accent">yoxdur.</span></span></h1>
-    <p class="lead"><a href="/" class="link">Ana səhifəyə qayıt &rarr;</a></p>
+    <h1 class="page-title">{% lines _("Burada işıq|yoxdur.") %}</h1>
+    <p class="lead"><a href="{% url 'home' %}" class="link">{% translate "Ana səhifəyə qayıt" %} &rarr;</a></p>
   </div>
 </section>
 {% endblock %}

@@ -1,10 +1,10 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% include "portfolio/_crumbs.html" %}
-    <h1 class="page-title"><span class="line"><span>Elektrik ustası</span></span> <span class="line"><span class="accent">xidmətləri.</span></span></h1>
-    <p class="lead reveal">Montajdan təmirə qədər bütün elektrik işləri — {% for a in all_areas %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% endfor %} və Azərbaycanın digər əraziləri.</p>
+    <h1 class="page-title">{% lines _("Elektrik ustası|xidmətləri.") %}</h1>
+    <p class="lead reveal">{% blocktranslate with areas=area_names %}Montajdan təmirə qədər bütün elektrik işləri — {{ areas }} və Azərbaycanın digər əraziləri.{% endblocktranslate %}</p>
   </div>
 </section>
 <section class="sec sec-top0">
@@ -13,8 +13,8 @@
       {% for s in services %}
       <a href="{{ s.get_absolute_url }}" class="service reveal">
         <span class="mono r-ix">{{ forloop.counter|pad }}</span>
-        <h2>{{ s.title }}</h2>
-        <p>{{ s.description }}</p>
+        <h2>{{ s.tr.title }}</h2>
+        <p>{{ s.tr.description }}</p>
       </a>
       {% endfor %}
     </div>

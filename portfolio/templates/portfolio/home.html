@@ -1,4 +1,4 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block body_class %}page-home{% endblock %}
 {% block content %}
 <section class="hero" data-spot>
@@ -6,23 +6,23 @@
     <path d="M0 300 H260 L300 260 H520 L560 300 H760 L800 220 H1000 L1040 300 H1200"/>
     <path class="pulse" d="M0 300 H260 L300 260 H520 L560 300 H760 L800 220 H1000 L1040 300 H1200"/>
   </svg>
-  <button class="bulb" type="button" data-light aria-label="İşığı yandır"><span class="bulb-cord"></span><span class="bulb-cap"></span><span class="bulb-glass"></span><span class="bulb-cone"></span></button>
+  <button class="bulb" type="button" data-light aria-label="{% translate 'İşığı yandır' %}"><span class="bulb-cord"></span><span class="bulb-cap"></span><span class="bulb-glass"></span><span class="bulb-cone"></span></button>
   <div class="wrap hero-in">
     <h1 class="hero-h1">
-      <span class="tag">{% if site.available %}<span class="dot"></span>{% endif %} {{ site.role }} · {{ where }}</span>
-      <span class="hero-name">{% for word in site.name.split %}<span class="line"><span>{{ word }}{% if forloop.last %}<em class="accent">.</em>{% endif %}</span></span>{% endfor %}</span>
+      <span class="tag">{% if site.available %}<span class="dot"></span>{% endif %} {{ site.tr.role }} · {{ where }}</span>
+      <span class="hero-name">{% for word in site.tr.name.split %}<span class="line"><span>{{ word }}{% if forloop.last %}<em class="accent">.</em>{% endif %}</span></span>{% endfor %}</span>
     </h1>
     <div class="hero-foot">
-      <p class="hero-lead reveal">{{ site.tagline }}</p>
+      <p class="hero-lead reveal">{{ site.tr.tagline }}</p>
       <div class="hero-cta reveal">
-        <a href="{% url 'projects' %}" class="btn btn-solid">Layihələrə bax</a>
-        <a href="{% url 'contact' %}" class="btn">Usta çağır &rarr;</a>
-        <button class="switch" type="button" data-light aria-pressed="false"><span class="switch-plate"><span class="switch-rocker"></span></span><span class="switch-label"><b>İşığı yandır</b><b>Söndür</b></span></button>
+        <a href="{% url 'projects' %}" class="btn btn-solid">{% translate "Layihələrə bax" %}</a>
+        <a href="{% url 'contact' %}" class="btn">{% translate "Usta çağır" %} &rarr;</a>
+        <button class="switch" type="button" data-light aria-pressed="false"><span class="switch-plate"><span class="switch-rocker"></span></span><span class="switch-label"><b>{% translate "İşığı yandır" %}</b><b>{% translate "Söndür" %}</b></span></button>
       </div>
     </div>
   </div>
   {% if site.hero_image %}<div class="hero-photo" style="background-image:url('{{ site.hero_image|thumb_url:1600 }}')"></div>{% endif %}
-  <div class="wrap hero-scroll mono"><span>aşağı ↓</span><span>{{ site.working_hours }}</span></div>
+  <div class="wrap hero-scroll mono"><span>{% translate "aşağı" %} ↓</span><span>{{ site.tr.working_hours }}</span></div>
 </section>
 
 <section class="kinetic" aria-hidden="true">
@@ -34,15 +34,15 @@
 <section class="sec">
   <div class="wrap about">
     <div class="about-text reveal">
-      <p class="tag">( 01 / haqqında )</p>
-      <h2 class="sec-title">Keyfiyyətli elektrik işləri, <span class="muted">etibarlı usta.</span></h2>
-      {% for p in about_paragraphs %}<p class="body">{{ p|linebreaksbr }}</p>{% empty %}
-      <p class="body">{{ site.name }} — {{ where }} və Azərbaycanın digər bölgələrində yaşayış evləri, mənzillər, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən elektrik ustasıdır.</p>
-      <p class="body">Yeni xətlərin çəkilməsindən paylayıcı panelin yığılmasına, işıqlandırmadan nasazlığın tapılmasına qədər hər işdə əsas qayda eynidir: təhlükəsizlik, səliqə və vaxtında təhvil.</p>{% endfor %}
-      <p class="body"><a href="{% url 'about' %}" class="link accent-link">{{ site.name }} haqqında ətraflı &rarr;</a></p>
+      <p class="tag">{% translate "( 01 / haqqında )" %}</p>
+      <h2 class="sec-title">{% blocktranslate %}Keyfiyyətli elektrik işləri, <span class="muted">etibarlı usta.</span>{% endblocktranslate %}</h2>
+      {% for p in site.about_paragraphs %}<p class="body">{{ p|linebreaksbr }}</p>{% empty %}
+      <p class="body">{% blocktranslate with name=site.tr.name %}{{ name }} — {{ where }} və Azərbaycanın digər bölgələrində yaşayış evləri, mənzillər, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən elektrik ustasıdır.{% endblocktranslate %}</p>
+      <p class="body">{% translate "Yeni xətlərin çəkilməsindən paylayıcı panelin yığılmasına, işıqlandırmadan nasazlığın tapılmasına qədər hər işdə əsas qayda eynidir: təhlükəsizlik, səliqə və vaxtında təhvil." %}</p>{% endfor %}
+      <p class="body"><a href="{% url 'about' %}" class="link accent-link">{% blocktranslate with name=site.tr.name %}{{ name }} haqqında ətraflı{% endblocktranslate %} &rarr;</a></p>
     </div>
     <div class="about-photo reveal">
-      {% if site.portrait %}{% img site.portrait site.name|add:" — elektrik ustası" "(max-width: 960px) 90vw, 40vw" %}{% else %}<div class="ph">{% icon 'bolt' 64 %}</div>{% endif %}
+      {% blocktranslate with name=site.tr.name asvar portrait_alt %}{{ name }} — elektrik ustası{% endblocktranslate %}{% if site.portrait %}{% img site.portrait portrait_alt "(max-width: 960px) 90vw, 40vw" %}{% else %}<div class="ph">{% icon 'bolt' 64 %}</div>{% endif %}
     </div>
   </div>
 </section>
@@ -50,7 +50,7 @@
 {% if stats %}
 <section class="sec sec-tight">
   <div class="wrap">
-    <p class="tag reveal">( rəqəmlərlə )</p>
+    <p class="tag reveal">{% translate "( rəqəmlərlə )" %}</p>
     <div class="stats">
       {% for value, suffix, label in stats %}
       <div class="stat reveal"><span class="stat-num"><b data-count="{{ value }}">{{ value }}</b>{{ suffix }}</span><span class="stat-label mono">{{ label }}</span></div>
@@ -63,14 +63,14 @@
 {% if all_services %}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 02 / xidmətlər )</p><a href="{% url 'services' %}" class="tag link">bütün xidmətlər &rarr;</a></div>
-    <h2 class="sec-title sec-title-sm reveal">Elektrik ustası <span class="muted">xidmətləri</span></h2>
+    <div class="sec-head reveal"><p class="tag">{% translate "( 02 / xidmətlər )" %}</p><a href="{% url 'services' %}" class="tag link">{% translate "bütün xidmətlər" %} &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{% blocktranslate %}Elektrik ustası <span class="muted">xidmətləri</span>{% endblocktranslate %}</h2>
     <div class="services">
       {% for s in all_services %}
       <a href="{{ s.get_absolute_url }}" class="service reveal">
         <span class="mono r-ix">{{ forloop.counter|pad }}</span>
-        <h3>{{ s.title }}</h3>
-        <p>{{ s.description }}</p>
+        <h3>{{ s.tr.title }}</h3>
+        <p>{{ s.tr.description }}</p>
       </a>
       {% endfor %}
     </div>
@@ -81,14 +81,14 @@
 {% if all_areas %}
 <section class="sec sec-tight">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 03 / ərazilər )</p><a href="{% url 'areas' %}" class="tag link">Azərbaycanda elektrik ustası &rarr;</a></div>
-    <h2 class="sec-title sec-title-sm reveal">{{ where }} — <span class="muted">usta sizə yaxındır</span></h2>
+    <div class="sec-head reveal"><p class="tag">{% translate "( 03 / ərazilər )" %}</p><a href="{% url 'areas' %}" class="tag link">{% translate "Azərbaycanda elektrik ustası" %} &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{% blocktranslate %}{{ where }} — <span class="muted">usta sizə yaxındır</span>{% endblocktranslate %}</h2>
     <div class="areas">
       {% for a in all_areas %}
       <a href="{{ a.get_absolute_url }}" class="area-card reveal">
         <span class="mono r-ix">{{ forloop.counter|pad }}</span>
-        <h3>{{ a.locative }} elektrik ustası</h3>
-        <p>{{ a.intro|truncatechars:150 }}</p>
+        <h3>{{ a.heading }}</h3>
+        <p>{{ a.tr.intro|truncatechars:150 }}</p>
         <span class="r-arrow" aria-hidden="true">&rarr;</span>
       </a>
       {% endfor %}
@@ -99,8 +99,8 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 04 / seçilmiş işlər )</p><a href="{% url 'projects' %}" class="tag link">bütün layihələr &rarr;</a></div>
-    <h2 class="sec-title sec-title-sm reveal">Görülən <span class="muted">elektrik layihələri</span></h2>
+    <div class="sec-head reveal"><p class="tag">{% translate "( 04 / seçilmiş işlər )" %}</p><a href="{% url 'projects' %}" class="tag link">{% translate "bütün layihələr" %} &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{% blocktranslate %}Görülən <span class="muted">elektrik layihələri</span>{% endblocktranslate %}</h2>
     {% include "portfolio/_rows.html" with items=featured %}
   </div>
 </section>
@@ -108,8 +108,8 @@
 {% if photos %}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 05 / qalereya )</p><a href="{% url 'gallery' %}" class="tag link">bütün fotolar &rarr;</a></div>
-    <h2 class="sec-title sec-title-sm reveal">Obyektlərdən <span class="muted">kadrlar</span></h2>
+    <div class="sec-head reveal"><p class="tag">{% translate "( 05 / qalereya )" %}</p><a href="{% url 'gallery' %}" class="tag link">{% translate "bütün fotolar" %} &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{% blocktranslate %}Obyektlərdən <span class="muted">kadrlar</span>{% endblocktranslate %}</h2>
   </div>
   <div class="strip" data-drag>
     {% for ph in photos %}<a href="{% url 'gallery' %}" class="strip-item">{% img ph.image ph.alt "(max-width: 600px) 60vw, 28vw" %}</a>{% endfor %}
@@ -121,9 +121,9 @@
 <section class="sec">
   <div class="wrap split">
     <div class="reveal">
-      <p class="tag">( 06 / suallar )</p>
-      <h2 class="sec-title sec-title-sm">Tez-tez verilən <span class="muted">suallar</span></h2>
-      <p class="body"><a href="{% url 'faq' %}" class="link accent-link">Bütün suallar &rarr;</a></p>
+      <p class="tag">{% translate "( 06 / suallar )" %}</p>
+      <h2 class="sec-title sec-title-sm">{% blocktranslate %}Tez-tez verilən <span class="muted">suallar</span>{% endblocktranslate %}</h2>
+      <p class="body"><a href="{% url 'faq' %}" class="link accent-link">{% translate "Bütün suallar" %} &rarr;</a></p>
     </div>
     {% include "portfolio/_faq.html" %}
   </div>
@@ -133,8 +133,8 @@
 {% if articles %}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 07 / məsləhətlər )</p><a href="{% url 'articles' %}" class="tag link">hamısı &rarr;</a></div>
-    <h2 class="sec-title sec-title-sm reveal">Ustadan <span class="muted">məsləhətlər</span></h2>
+    <div class="sec-head reveal"><p class="tag">{% translate "( 07 / məsləhətlər )" %}</p><a href="{% url 'articles' %}" class="tag link">{% translate "hamısı" %} &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{% blocktranslate %}Ustadan <span class="muted">məsləhətlər</span>{% endblocktranslate %}</h2>
     {% include "portfolio/_articles.html" %}
   </div>
 </section>

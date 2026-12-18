@@ -1,10 +1,10 @@
-{% extends "portfolio/base.html" %}{% load ui %}
+{% extends "portfolio/base.html" %}{% load i18n ui %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% include "portfolio/_crumbs.html" %}
-    <h1 class="page-title"><span class="line"><span>Elektrik işləri —</span></span> <span class="line"><span class="accent">qalereya.</span></span></h1>
-    <p class="lead reveal">İş prosesi, paylayıcı panellər, montaj və təhvil anları.</p>
+    <h1 class="page-title">{% lines _("Elektrik işləri —|qalereya.") %}</h1>
+    <p class="lead reveal">{% translate "İş prosesi, paylayıcı panellər, montaj və təhvil anları." %}</p>
   </div>
 </section>
 <section class="sec sec-top0">
@@ -16,7 +16,7 @@
         {% if ph.caption %}<span class="m-cap mono">{{ ph.caption }}</span>{% endif %}
       </a>
       {% empty %}
-      <div class="empty reveal"><p class="tag">( boşdur )</p><p>Fotolar tezliklə əlavə olunacaq.</p></div>
+      <div class="empty reveal"><p class="tag">{% translate "( boşdur )" %}</p><p>{% translate "Fotolar tezliklə əlavə olunacaq." %}</p></div>
       {% endfor %}
     </div>
   </div>

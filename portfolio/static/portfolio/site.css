@@ -62,6 +62,9 @@ body::after {
 .menu-btn { display: none; background: none; border: 1px solid var(--hair); color: var(--bone); border-radius: 99px; padding: .55rem 1rem; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; align-items: center; gap: .6rem; }
 .menu-btn i { width: 14px; height: 6px; border-block: 1px solid currentColor; transition: transform .4s var(--ease), height .3s; }
 .menu-btn[aria-expanded="true"] i { height: 0; border-bottom: 0; transform: rotate(45deg); }
+.top-side { display: flex; align-items: center; gap: .8rem; }
+.lang { border: 1px solid var(--hair); border-radius: 99px; padding: .55rem .85rem; font-size: 11px; letter-spacing: .16em; color: var(--bone-2); transition: color .3s, border-color .3s; }
+.lang:hover { color: var(--bone); border-color: var(--accent); }
 .menu { position: fixed; inset: 0; z-index: 99; background: var(--bg); padding-top: 90px; clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease); }
 .menu.open { clip-path: inset(0 0 0 0); }
 .menu-in { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding-bottom: 2rem; }
@@ -240,6 +243,7 @@ body.settled .line { overflow: visible; }
 .social-handle { font-size: 13px; color: var(--bone-2); }
 
 .contact { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.contact > * { min-width: 0; }
 .contact-info { display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
 .ci { display: flex; gap: 1rem; align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--hair); font-size: 1.1rem; }
 .ci .ic { color: var(--accent); flex: none; }
@@ -250,7 +254,7 @@ a.ci:hover { color: var(--accent); }
 .ci-socials a:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .form { display: flex; flex-direction: column; gap: 1.2rem; background: var(--bg-2); border: 1px solid var(--hair); border-radius: 18px; padding: clamp(1.4rem, 3vw, 2.4rem); }
 .field { display: flex; flex-direction: column; gap: .5rem; }
-.field input, .field textarea { background: var(--bg); border: 1px solid var(--hair); border-radius: 10px; color: var(--bone); padding: .95rem 1rem; font: inherit; font-size: 1rem; transition: border-color .3s; resize: vertical; }
+.field input, .field textarea { width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--hair); border-radius: 10px; color: var(--bone); padding: .95rem 1rem; font: inherit; font-size: 1rem; transition: border-color .3s; resize: vertical; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
 .field.err input, .field.err textarea { border-color: #E5654B; }
 .field small { color: #E5654B; font-size: 12px; }

@@ -5,7 +5,16 @@ from .models import (
     Area, Article, Category, Faq, GalleryPhoto, Message, Project, ProjectImage, Service, SiteSettings, SocialLink,
 )
 
-SEO = ("Search engines", {"fields": ["meta_title", "meta_description"], "classes": ["collapse"]})
+SEO = ("Search engines", {
+    "fields": ["meta_title", "meta_description", "meta_title_ru", "meta_description_ru"], "classes": ["collapse"],
+})
+
+
+def russian(*fields):
+    return ("Russian", {
+        "fields": [f"{name}_ru" for name in fields],
+        "description": "Text for the Russian site (/ru/). Empty fields fall back to the Azerbaijani text.",
+    })
 
 
 def thumb(image, size=64):
@@ -24,6 +33,8 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Contact", {"fields": ["phone", "whatsapp", "email", "working_hours", "available"]}),
         ("Address", {"fields": ["base_city", "street_address", "latitude", "longitude"]}),
         ("Page", {"fields": ["marquee"]}),
+        russian("name", "role", "tagline", "about", "location", "working_hours", "marquee", "seo_title",
+                "meta_description"),
         ("Search engines", {"fields": [
             "seo_title", "meta_description", "og_image",
             "google_verification", "bing_verification", "yandex_verification", "analytics_id",
@@ -47,7 +58,11 @@ class ServiceAdmin(admin.ModelAdmin):
     list_display = ["title", "slug", "order"]
     list_editable = ["order"]
     prepopulated_fields = {"slug": ["title"]}
-    fieldsets = [(None, {"fields": ["title", "slug", "description", "body", "order"]}), SEO]
+    fieldsets = [
+        (None, {"fields": ["title", "slug", "description", "body", "order"]}),
+        russian("title", "slug", "description", "body"),
+        SEO,
+    ]
 
 
 @admin.register(Area)
@@ -57,6 +72,7 @@ class AreaAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ["name"]}
     fieldsets = [
         (None, {"fields": ["name", "locative", "slug", "intro", "body", "districts", "published", "order"]}),
+        russian("name", "locative", "slug", "intro", "body", "districts"),
         SEO,
     ]
 
@@ -66,7 +82,14 @@ class FaqAdmin(admin.ModelAdmin):
     list_display = ["question", "area", "service", "order"]
     list_editable = ["order"]
     list_filter = ["area", "service"]
-    search_fields = ["question", "answer"]
+    search_fields = ["question", "answer", "question_ru", "answer_ru"]
+    fieldsets = [
+        (None, {"fields": ["question", "answer", "area", "service", "order"]}),
+        ("Russian", {
+            "fields": ["question_ru", "answer_ru"],
+            "description": "The question appears on the Russian site once it is translated.",
+        }),
+    ]
 
 
 @admin.register(Article)
@@ -75,13 +98,21 @@ class ArticleAdmin(admin.ModelAdmin):
     list_editable = ["published"]
     search_fields = ["title", "summary", "body"]
     prepopulated_fields = {"slug": ["title"]}
-    fieldsets = [(None, {"fields": ["title", "slug", "summary", "body", "cover", "published", "created"]}), SEO]
+    fieldsets = [
+        (None, {"fields": ["title", "slug", "summary", "body", "cover", "published", "created"]}),
+        ("Russian", {
+            "fields": ["title_ru", "slug_ru", "summary_ru", "body_ru"],
+            "description": "The article appears on the Russian site once it has a Russian title.",
+        }),
+        SEO,
+    ]
 
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ["name", "slug", "order", "project_count"]
+    list_display = ["name", "name_ru", "slug", "order", "project_count"]
     list_editable = ["order"]
+    fields = ["name", "name_ru", "slug", "order"]
     prepopulated_fields = {"slug": ["name"]}
 
     @admin.display(description="Projects")
@@ -92,7 +123,7 @@ class CategoryAdmin(admin.ModelAdmin):
 class ProjectImageInline(admin.TabularInline):
     model = ProjectImage
     extra = 3
-    fields = ["preview", "image", "caption", "in_gallery", "order"]
+    fields = ["preview", "image", "caption", "caption_ru", "in_gallery", "order"]
     readonly_fields = ["preview"]
 
     @admin.display(description="")
@@ -114,6 +145,7 @@ class ProjectAdmin(admin.ModelAdmin):
         ("Details", {"fields": ["city", "client", "year", "duration"]}),
         ("Cover", {"fields": ["cover"]}),
         ("Visibility", {"fields": ["featured", "published", "order"]}),
+        russian("title", "city", "summary", "description", "scope", "duration"),
         SEO,
     ]
 
@@ -127,6 +159,7 @@ class GalleryPhotoAdmin(admin.ModelAdmin):
     list_display = ["preview", "caption", "published", "order", "created"]
     list_display_links = ["preview", "caption"]
     list_editable = ["published", "order"]
+    fields = ["image", "caption", "caption_ru", "published", "order"]
 
     @admin.display(description="")
     def preview(self, obj):
@@ -141,11 +174,11 @@ class SocialLinkAdmin(admin.ModelAdmin):
 
 @admin.register(Message)
 class MessageAdmin(admin.ModelAdmin):
-    list_display = ["name", "phone", "email", "short_text", "read", "created"]
-    list_filter = ["read"]
+    list_display = ["name", "phone", "email", "short_text", "language", "read", "created"]
+    list_filter = ["read", "language"]
     list_editable = ["read"]
     search_fields = ["name", "phone", "email", "text"]
-    readonly_fields = ["name", "phone", "email", "text", "created"]
+    readonly_fields = ["name", "phone", "email", "text", "language", "created"]
     actions = ["mark_read"]
 
     def has_add_permission(self, request):

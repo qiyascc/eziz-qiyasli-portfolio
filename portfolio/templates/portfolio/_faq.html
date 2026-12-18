@@ -1,8 +1,8 @@
 <div class="faq">
   {% for f in faqs %}
   <details class="faq-item reveal"{% if forloop.first %} open{% endif %}>
-    <summary><{{ tag|default:"h3" }}>{{ f.question }}</{{ tag|default:"h3" }}><span class="faq-plus" aria-hidden="true"></span></summary>
-    <p>{{ f.answer|linebreaksbr }}</p>
+    <summary><{{ tag|default:"h3" }}>{{ f.tr.question }}</{{ tag|default:"h3" }}><span class="faq-plus" aria-hidden="true"></span></summary>
+    <p>{{ f.tr.answer|linebreaksbr }}</p>
   </details>
   {% endfor %}
 </div>

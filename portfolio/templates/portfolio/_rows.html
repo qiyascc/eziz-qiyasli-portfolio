@@ -1,16 +1,16 @@
-{% load ui %}<div class="rows" data-preview>
+{% load i18n ui %}<div class="rows" data-preview>
   {% for p in items %}
   <a href="{{ p.get_absolute_url }}" class="row reveal" data-img="{{ p.cover_image|thumb_url:640 }}">
     <span class="mono r-ix">{{ forloop.counter|pad }}</span>
-    <h3 class="r-title">{{ p.title }}</h3>
-    <span class="mono r-meta">{% if p.city %}{{ p.city }}{% endif %}{% if p.city and p.year %} · {% endif %}{% if p.year %}{{ p.year }}{% endif %}</span>
-    <span class="mono r-cat">{{ p.category|default:"" }}</span>
+    <h3 class="r-title">{{ p.tr.title }}</h3>
+    <span class="mono r-meta">{% if p.city %}{{ p.place }}{% endif %}{% if p.city and p.year %} · {% endif %}{% if p.year %}{{ p.year }}{% endif %}</span>
+    <span class="mono r-cat">{{ p.category.tr.name|default:"" }}</span>
     <span class="r-arrow" aria-hidden="true">&rarr;</span>
   </a>
   {% empty %}
   <div class="empty reveal">
-    <p class="tag">( boşdur )</p>
-    <p>Layihələr tezliklə əlavə olunacaq.</p>
+    <p class="tag">{% translate "( boşdur )" %}</p>
+    <p>{% translate "Layihələr tezliklə əlavə olunacaq." %}</p>
   </div>
   {% endfor %}
   <div class="row-preview" aria-hidden="true"><img alt=""></div>
