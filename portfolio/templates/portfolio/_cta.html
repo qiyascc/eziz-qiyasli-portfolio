@@ -1,0 +1,5 @@
+{% load ui %}<div class="cta-row reveal">
+  {% if site.phone %}<a href="tel:{{ site.phone_link }}" class="btn btn-solid">{% icon 'phone' 16 %} {{ site.phone }}</a>{% endif %}
+  {% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" class="btn">{% icon 'whatsapp' 16 %} WhatsApp</a>{% endif %}
+  <a href="{% url 'contact' %}" class="btn{% if not site.phone %} btn-solid{% endif %}">Usta çağır &rarr;</a>
+</div>

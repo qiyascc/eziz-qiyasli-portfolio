@@ -1,11 +1,11 @@
 {% load ui %}<div class="rows" data-preview>
   {% for p in items %}
-  <a href="{{ p.get_absolute_url }}" class="row reveal" data-img="{{ p.cover_url }}">
+  <a href="{{ p.get_absolute_url }}" class="row reveal" data-img="{{ p.cover_image|thumb_url:640 }}">
     <span class="mono r-ix">{{ forloop.counter|pad }}</span>
-    <span class="r-title">{{ p.title }}</span>
+    <h3 class="r-title">{{ p.title }}</h3>
     <span class="mono r-meta">{% if p.city %}{{ p.city }}{% endif %}{% if p.city and p.year %} · {% endif %}{% if p.year %}{{ p.year }}{% endif %}</span>
     <span class="mono r-cat">{{ p.category|default:"" }}</span>
-    <span class="r-arrow">&rarr;</span>
+    <span class="r-arrow" aria-hidden="true">&rarr;</span>
   </a>
   {% empty %}
   <div class="empty reveal">

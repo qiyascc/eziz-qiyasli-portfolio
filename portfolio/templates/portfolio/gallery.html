@@ -1,19 +1,18 @@
 {% extends "portfolio/base.html" %}{% load ui %}
-{% block title %}Qalereya — {{ site.name }}{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
-    <p class="tag reveal">( qalereya / {{ photos|length|pad }} )</p>
-    <h1 class="page-title"><span class="line"><span>Obyektlərdən</span></span> <span class="line"><span class="accent">kadrlar.</span></span></h1>
-    <p class="lead reveal">İş prosesi, panellər, montaj və təhvil anları.</p>
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>Elektrik işləri —</span></span> <span class="line"><span class="accent">qalereya.</span></span></h1>
+    <p class="lead reveal">İş prosesi, paylayıcı panellər, montaj və təhvil anları.</p>
   </div>
 </section>
 <section class="sec sec-top0">
   <div class="wrap">
     <div class="masonry" data-lightbox>
       {% for ph in photos %}
-      <a href="{{ ph.url }}" class="m-item reveal" data-caption="{{ ph.caption }}">
-        <img src="{{ ph.url }}" alt="{{ ph.caption }}" loading="lazy">
+      <a href="{{ ph.image|thumb_url:2000 }}" class="m-item reveal" data-caption="{{ ph.caption }}">
+        {% img ph.image ph.alt "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 30vw" %}
         {% if ph.caption %}<span class="m-cap mono">{{ ph.caption }}</span>{% endif %}
       </a>
       {% empty %}

@@ -1,13 +1,12 @@
 {% extends "portfolio/base.html" %}{% load ui %}
-{% block title %}Layihələr — {{ site.name }}{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
-    <p class="tag reveal">( layihələr / {{ projects|length|pad }} )</p>
-    <h1 class="page-title"><span class="line"><span>Görülən</span></span> <span class="line"><span class="accent">işlər.</span></span></h1>
-    <p class="lead reveal">Azərbaycanın müxtəlif şəhər və rayonlarında tamamlanmış elektrik layihələri.</p>
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>Elektrik</span></span> <span class="line"><span class="accent">layihələri.</span></span></h1>
+    <p class="lead reveal">Azərbaycanın müxtəlif şəhər və rayonlarında tamamlanmış elektrik işləri.</p>
     {% if categories %}
-    <nav class="chips mono reveal">
+    <nav class="chips mono reveal" aria-label="Kateqoriyalar">
       <a href="{% url 'projects' %}" class="chip {% if not active %}on{% endif %}">Hamısı</a>
       {% for c in categories %}<a href="?c={{ c.slug }}" class="chip {% if active == c.slug %}on{% endif %}">{{ c.name }} <sup>{{ c.n }}</sup></a>{% endfor %}
     </nav>
@@ -19,7 +18,7 @@
     <div class="cards">
       {% for p in projects %}
       <a href="{{ p.get_absolute_url }}" class="card reveal">
-        <div class="card-img">{% if p.cover_url %}<img src="{{ p.cover_url }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="ph">{% icon 'bolt' 48 %}</div>{% endif %}<span class="card-ix mono">{{ forloop.counter|pad }}</span></div>
+        <div class="card-img">{% if p.cover_image %}{% img p.cover_image p.alt "(max-width: 600px) 92vw, (max-width: 960px) 46vw, 30vw" %}{% else %}<div class="ph">{% icon 'bolt' 48 %}</div>{% endif %}<span class="card-ix mono">{{ forloop.counter|pad }}</span></div>
         <div class="card-body">
           <p class="mono card-meta">{{ p.category|default:"Layihə" }}{% if p.city %} · {{ p.city }}{% endif %}{% if p.year %} · {{ p.year }}{% endif %}</p>
           <h2>{{ p.title }}</h2>
@@ -27,7 +26,7 @@
         </div>
       </a>
       {% empty %}
-      <div class="empty reveal"><p class="tag">( boşdur )</p><p>Bu bölmədə hələ layihə yoxdur.</p></div>
+      <div class="empty reveal"><p class="tag">( boşdur )</p><p>Layihələr tezliklə əlavə olunacaq.</p></div>
       {% endfor %}
     </div>
   </div>

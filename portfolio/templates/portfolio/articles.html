@@ -1,0 +1,15 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>Ustadan</span></span> <span class="line"><span class="accent">məsləhətlər.</span></span></h1>
+    <p class="lead reveal">Elektrik haqqında sadə dillə: nə vaxt özünüz yoxlaya bilərsiniz, nə vaxt usta çağırmaq lazımdır.</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap">
+    {% if articles %}{% include "portfolio/_articles.html" with tag="h2" %}{% else %}<div class="empty reveal"><p class="tag">( boşdur )</p><p>Yazılar tezliklə əlavə olunacaq.</p></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>{{ area.locative }}</span></span> <span class="line"><span class="accent">elektrik ustası.</span></span></h1>
+    <p class="lead reveal">{{ area.intro }}</p>
+    {% include "portfolio/_cta.html" %}
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap detail">
+    <article class="prose reveal">
+      {{ area.body|rich }}
+    </article>
+    <aside class="side reveal">
+      <p class="tag">( {{ area.locative|lower }} xidmətlər )</p>
+      <ul class="scope">{% for s in services %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ s.get_absolute_url }}" class="link">{{ s.title }}</a></li>{% endfor %}</ul>
+      {% if area.district_items %}
+      <p class="tag side-gap">( {{ area.name }} və ətrafı )</p>
+      <p class="chips-static mono">{% for d in area.district_items %}<span class="chip">{{ d }}</span>{% endfor %}</p>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% if projects %}
+<section class="sec sec-top0">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="tag">( layihələr )</p><a href="{% url 'projects' %}" class="tag link">hamısı &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{{ area.locative }} görülən <span class="muted">işlər</span></h2>
+    {% include "portfolio/_rows.html" with items=projects %}
+  </div>
+</section>
+{% endif %}
+{% if faqs %}
+<section class="sec sec-top0">
+  <div class="wrap split">
+    <div class="reveal"><p class="tag">( suallar )</p><h2 class="sec-title sec-title-sm">{{ area.locative }} elektrik ustası <span class="muted">— suallar</span></h2></div>
+    {% include "portfolio/_faq.html" %}
+  </div>
+</section>
+{% endif %}
+{% if others %}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <p class="tag reveal">( digər ərazilər )</p>
+    <nav class="chips mono reveal" aria-label="Digər ərazilər">{% for a in others %}<a href="{{ a.get_absolute_url }}" class="chip">{{ a.locative }} elektrik ustası</a>{% endfor %}<a href="{% url 'areas' %}" class="chip">Azərbaycanda elektrik ustası</a></nav>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

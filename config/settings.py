@@ -21,7 +21,6 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "django.contrib.sitemaps",
     "portfolio",
 ]
 
@@ -91,6 +90,9 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+SITE_URL = os.environ.get("EQ_SITE_URL", "")
+INDEXNOW_KEY = os.environ.get("EQ_INDEXNOW_KEY", "")
+
 CC_ADMIN = {
     "SITE_HEADER": "Əziz Qiyaslı",
     "SITE_SUBHEADER": "Portfolio admin",
@@ -118,7 +120,15 @@ CC_ADMIN = {
                     {"title": "Projects", "icon": "briefcase", "link": "admin:portfolio_project_changelist"},
                     {"title": "Categories", "icon": "tags", "link": "admin:portfolio_category_changelist"},
                     {"title": "Gallery", "icon": "images", "link": "admin:portfolio_galleryphoto_changelist"},
+                ],
+            },
+            {
+                "title": "Search pages",
+                "items": [
                     {"title": "Services", "icon": "wrench", "link": "admin:portfolio_service_changelist"},
+                    {"title": "Areas", "icon": "map-pin", "link": "admin:portfolio_area_changelist"},
+                    {"title": "Articles", "icon": "book-open", "link": "admin:portfolio_article_changelist"},
+                    {"title": "Questions", "icon": "message-circle", "link": "admin:portfolio_faq_changelist"},
                 ],
             },
             {
@@ -138,3 +148,4 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"

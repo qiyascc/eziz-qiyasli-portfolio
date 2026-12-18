@@ -33,3 +33,59 @@ def icon(name, size=20):
 @register.filter
 def pad(value, width=2):
     return str(value).zfill(int(width))
+
+
+@register.simple_tag
+def img(image, alt="", sizes="100vw", lazy=True, cls="", width=960):
+    """Responsive <img> with WebP sources and fixed dimensions."""
+    if not image:
+        return ""
+    from ..thumbs import WIDTHS, thumb
+
+    url, w, h = thumb(image, width)
+    sources = []
+    for size in WIDTHS:
+        u, tw, _ = thumb(image, size)
+        if tw:
+            sources.append(f"{u} {tw}w")
+    srcset = ", ".join(dict.fromkeys(sources))
+    return format_html(
+        '<img src="{}"{}{} alt="{}"{}{} decoding="async">',
+        url,
+        format_html(' srcset="{}" sizes="{}"', srcset, sizes) if srcset else "",
+        format_html(' width="{}" height="{}"', w, h) if w else "",
+        alt,
+        mark_safe(' loading="lazy"') if lazy else mark_safe(' fetchpriority="high"'),
+        format_html(' class="{}"', cls) if cls else "",
+    )
+
+
+@register.filter
+def thumb_url(image, width=640):
+    if not image:
+        return ""
+    from ..thumbs import thumb
+
+    return thumb(image, int(width))[0]
+
+
+@register.filter
+def rich(text):
+    """Plain text to HTML: blank lines split blocks, '## ' is a heading, '- ' a list item."""
+    from django.utils.html import escape
+
+    out = []
+    for block in str(text or "").replace("\r\n", "\n").split("\n\n"):
+        lines = [ln.strip() for ln in block.strip().split("\n") if ln.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith("## "):
+            out.append(f"<h2>{escape(lines[0][3:])}</h2>")
+            lines = lines[1:]
+            if not lines:
+                continue
+        if all(ln.startswith("- ") for ln in lines):
+            out.append("<ul>" + "".join(f"<li>{escape(ln[2:])}</li>" for ln in lines) + "</ul>")
+        else:
+            out.append("<p>" + "<br>".join(escape(ln) for ln in lines) + "</p>")
+    return mark_safe("".join(out))

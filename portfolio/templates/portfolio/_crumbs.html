@@ -1,0 +1,1 @@
+<nav class="crumbs tag reveal" aria-label="Səhifə yolu"><a href="{% url 'home' %}" class="link">Ana səhifə</a>{% for name, url in crumbs %} / {% if forloop.last %}<span aria-current="page">{{ name }}</span>{% else %}<a href="{{ url }}" class="link">{{ name }}</a>{% endif %}{% endfor %}</nav>

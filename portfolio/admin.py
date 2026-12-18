@@ -1,7 +1,11 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import Category, GalleryPhoto, Message, Project, ProjectImage, Service, SiteSettings, SocialLink
+from .models import (
+    Area, Article, Category, Faq, GalleryPhoto, Message, Project, ProjectImage, Service, SiteSettings, SocialLink,
+)
+
+SEO = ("Search engines", {"fields": ["meta_title", "meta_description"], "classes": ["collapse"]})
 
 
 def thumb(image, size=64):
@@ -18,7 +22,12 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Identity", {"fields": ["name", "role", "tagline", "about", "years_experience", "location"]}),
         ("Images", {"fields": ["portrait", "hero_image"]}),
         ("Contact", {"fields": ["phone", "whatsapp", "email", "working_hours", "available"]}),
-        ("Page", {"fields": ["marquee", "meta_description"]}),
+        ("Address", {"fields": ["base_city", "street_address", "latitude", "longitude"]}),
+        ("Page", {"fields": ["marquee"]}),
+        ("Search engines", {"fields": [
+            "seo_title", "meta_description", "og_image",
+            "google_verification", "bing_verification", "yandex_verification", "analytics_id",
+        ]}),
     ]
 
     def has_add_permission(self, request):
@@ -35,8 +44,38 @@ class SiteSettingsAdmin(admin.ModelAdmin):
 
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
-    list_display = ["title", "order"]
+    list_display = ["title", "slug", "order"]
     list_editable = ["order"]
+    prepopulated_fields = {"slug": ["title"]}
+    fieldsets = [(None, {"fields": ["title", "slug", "description", "body", "order"]}), SEO]
+
+
+@admin.register(Area)
+class AreaAdmin(admin.ModelAdmin):
+    list_display = ["name", "locative", "slug", "published", "order"]
+    list_editable = ["published", "order"]
+    prepopulated_fields = {"slug": ["name"]}
+    fieldsets = [
+        (None, {"fields": ["name", "locative", "slug", "intro", "body", "districts", "published", "order"]}),
+        SEO,
+    ]
+
+
+@admin.register(Faq)
+class FaqAdmin(admin.ModelAdmin):
+    list_display = ["question", "area", "service", "order"]
+    list_editable = ["order"]
+    list_filter = ["area", "service"]
+    search_fields = ["question", "answer"]
+
+
+@admin.register(Article)
+class ArticleAdmin(admin.ModelAdmin):
+    list_display = ["title", "published", "created"]
+    list_editable = ["published"]
+    search_fields = ["title", "summary", "body"]
+    prepopulated_fields = {"slug": ["title"]}
+    fieldsets = [(None, {"fields": ["title", "slug", "summary", "body", "cover", "published", "created"]}), SEO]
 
 
 @admin.register(Category)
@@ -75,11 +114,12 @@ class ProjectAdmin(admin.ModelAdmin):
         ("Details", {"fields": ["city", "client", "year", "duration"]}),
         ("Cover", {"fields": ["cover"]}),
         ("Visibility", {"fields": ["featured", "published", "order"]}),
+        SEO,
     ]
 
     @admin.display(description="")
     def cover_thumb(self, obj):
-        return thumb(obj.cover or (obj.images.first().image if obj.images.exists() else None), 48)
+        return thumb(obj.cover_image, 48)
 
 
 @admin.register(GalleryPhoto)

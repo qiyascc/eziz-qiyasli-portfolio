@@ -1,0 +1,32 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title page-title-sm"><span class="line"><span>{{ service.title }}</span></span></h1>
+    <p class="lead reveal">{{ service.description }}</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap detail">
+    <article class="prose reveal">
+      {{ service.body|rich }}
+      {% include "portfolio/_cta.html" %}
+    </article>
+    <aside class="side reveal">
+      <p class="tag">( ərazilər )</p>
+      <ul class="scope">{% for a in all_areas %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ a.get_absolute_url }}" class="link">{{ service.title }} — {{ a.name }}</a></li>{% endfor %}</ul>
+      <p class="tag side-gap">( digər xidmətlər )</p>
+      <ul class="scope">{% for s in others %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ s.get_absolute_url }}" class="link">{{ s.title }}</a></li>{% endfor %}</ul>
+    </aside>
+  </div>
+</section>
+{% if faqs %}
+<section class="sec sec-top0">
+  <div class="wrap split">
+    <div class="reveal"><p class="tag">( suallar )</p><h2 class="sec-title sec-title-sm">{{ service.title }} <span class="muted">haqqında suallar</span></h2></div>
+    {% include "portfolio/_faq.html" %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,27 +1,31 @@
 from django.core.management.base import BaseCommand
 
-from portfolio.models import Category, Service, SiteSettings
-
-SERVICES = [
-    ("Elektrik montajı", "Yeni tikili və təmirdə tam daxili elektrik xətlərinin çəkilməsi."),
-    ("Paylayıcı panellər", "Avtomatlar, UZO və sayğac lövhələrinin yığılması və quraşdırılması."),
-    ("İşıqlandırma", "Daxili və xarici işıqlandırma, LED və dekorativ həllər."),
-    ("Nasazlıqların aradan qaldırılması", "Qısaqapanma, yanma və gərginlik problemlərinin tez tapılması."),
-    ("Torpaqlama və mühafizə", "Torpaqlama konturu və ildırımdan mühafizə sistemləri."),
-    ("Smart ev və zəif cərəyan", "Ağıllı açarlar, kamera, internet və domofon xətləri."),
-]
-CATEGORIES = ["Yaşayış", "Kommersiya", "Sənaye", "İşıqlandırma"]
+from portfolio import content
+from portfolio.models import Area, Article, Category, Faq, Service, SiteSettings, ascii_slug
 
 
 class Command(BaseCommand):
-    help = "Create site settings and starter services and categories if they are missing."
+    help = "Create site settings and starter services, areas, questions and articles that are missing."
 
     def handle(self, *args, **options):
         SiteSettings.load()
-        if not Service.objects.exists():
-            for i, (title, text) in enumerate(SERVICES):
-                Service.objects.create(title=title, description=text, order=i)
-        for i, name in enumerate(CATEGORIES):
-            if not Category.objects.filter(name=name).exists():
-                Category.objects.create(name=name, order=i)
+        for i, name in enumerate(content.CATEGORIES):
+            Category.objects.get_or_create(name=name, defaults={"order": i})
+        for i, data in enumerate(content.SERVICES):
+            service, created = Service.objects.get_or_create(title=data["title"], defaults={**data, "order": i})
+            if not created and not service.body:
+                service.body = data["body"]
+                service.save()
+        for i, data in enumerate(content.AREAS):
+            faqs = data["faqs"]
+            fields = {k: v for k, v in data.items() if k != "faqs"}
+            area, created = Area.objects.get_or_create(slug=ascii_slug(data["name"]), defaults={**fields, "order": i})
+            if created:
+                for n, (question, answer) in enumerate(faqs):
+                    Faq.objects.create(area=area, question=question, answer=answer, order=n)
+        if not Faq.objects.filter(area=None, service=None).exists():
+            for n, (question, answer) in enumerate(content.FAQS):
+                Faq.objects.create(question=question, answer=answer, order=n)
+        for data in content.ARTICLES:
+            Article.objects.get_or_create(slug=ascii_slug(data["title"]), defaults=data)
         self.stdout.write(self.style.SUCCESS("Site is ready."))

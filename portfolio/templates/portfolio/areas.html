@@ -1,0 +1,31 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>Azərbaycanda</span></span> <span class="line"><span class="accent">elektrik ustası.</span></span></h1>
+    <p class="lead reveal">{{ site.name }} {% for a in areas %}{{ a.locative|lower }}{% if not forloop.last %}, {% endif %}{% endfor %} və layihədən asılı olaraq Azərbaycanın digər şəhər və rayonlarında elektrik işləri görür.</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap">
+    <div class="areas">
+      {% for a in areas %}
+      <a href="{{ a.get_absolute_url }}" class="area-card reveal">
+        <span class="mono r-ix">{{ forloop.counter|pad }}</span>
+        <h2>{{ a.locative }} elektrik ustası</h2>
+        <p>{{ a.intro|truncatechars:170 }}</p>
+        <span class="r-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="prose prose-wide reveal">
+      <h2>Azərbaycanın digər əraziləri</h2>
+      <p>Siyahıda olmayan şəhər və rayonlardakı obyektlər üçün də müraciət edə bilərsiniz. İşin həcmi və ünvanı haqqında məlumat göndərin — iş qrafikinə uyğun olaraq sizə cavab veriləcək.</p>
+      <h2>Hansı elektrik işləri görülür?</h2>
+      <ul>{% for s in all_services %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a> — {{ s.description }}</li>{% endfor %}</ul>
+    </div>
+    {% include "portfolio/_cta.html" %}
+  </div>
+</section>
+{% endblock %}

@@ -6,22 +6,35 @@ Live: https://eziz-qiyasli.ubermensch.cc
 
 ## Pages
 
-- `/` home: hero with a working light switch and bulb, services, numbers, featured projects, photo strip
+- `/` home: hero with a working light switch and bulb, services, areas, numbers, featured projects, questions, articles
+- `/xidmetler/` services, `/xidmetler/<slug>/` one page per service
+- `/elektrik-ustasi/` service areas, `/elektrik-ustasi/<slug>/` one landing page per area (Bakı, Sumqayıt, Lökbatan to start)
 - `/layiheler/` projects with category filter, `/layiheler/<slug>/` project detail with photos
 - `/qalereya/` gallery with lightbox (standalone photos plus project photos)
-- `/sosial/` social media links
-- `/elaqe/` contact details and a message form
+- `/meslehetler/` advice articles, `/suallar/` questions and answers
+- `/haqqinda/` about, `/sosial/` social links, `/elaqe/` contact details and a message form
 - `/admin/` admin panel ([django-cc-admin](https://pypi.org/project/django-cc-admin/))
 
 ## Admin
 
-- **Settings**: name, role, tagline, about text, portrait, hero image, phone, WhatsApp, email, hours, marquee words
-- **Projects**: title, category, city, client, year, duration, summary, description, scope, cover and any number of photos
+- **Settings**: name, role, tagline, about text, portrait, phone, WhatsApp, email, hours, address, search engine fields
+- **Projects**: title, category, city, client, year, summary, description, scope, cover and any number of photos
 - **Gallery**: standalone photos
-- **Services**, **Categories**, **Social links**
+- **Services**, **Areas**, **Articles**, **Questions**: each service, area and article gets its own page
+- **Categories**, **Social links**
 - **Messages**: contact form submissions, with a badge for unread ones
 
-Uploaded images are scaled down to 2200px on the long side.
+Uploaded images are scaled down to 2200px on the long side and served as resized WebP copies.
+
+## Search engines
+
+- Every page has its own title, description, canonical URL, Open Graph tags and one `h1`. Projects, services, areas and articles can override title and description in the admin.
+- JSON-LD on every page: `Electrician`, `Person`, `WebSite` and `BreadcrumbList`, plus `Service`, `FAQPage`, `Article`, `ImageGallery`, `CreativeWork` or `ItemList` where they fit.
+- `/sitemap.xml` (with images), `/robots.txt`, `/llms.txt` and a web manifest are generated from the database.
+- Adding an area in the admin creates a new landing page such as `/elektrik-ustasi/gence/`.
+- Search Console, Bing and Yandex verification codes and a Google Analytics ID go into Settings.
+- `manage.py indexnow` sends every sitemap URL to IndexNow (Bing, Yandex). It needs `EQ_SITE_URL` and `EQ_INDEXNOW_KEY`.
+- Fonts and scripts are served from the site itself; content is readable without JavaScript.
 
 ## Run locally
 
@@ -34,7 +47,7 @@ python -m venv .venv
 .venv/bin/python manage.py runserver
 ```
 
-`setup_site` creates the settings record and starter services and categories.
+`setup_site` creates the settings record and the starter services, areas, questions and articles from `portfolio/content.py`. It never overwrites what is already there.
 
 ## Production
 
@@ -43,12 +56,14 @@ Copy `.env.example` to `.env` and set:
 - `EQ_DEBUG=0`
 - `EQ_SECRET_KEY`
 - `EQ_ALLOWED_HOSTS` and `EQ_CSRF_ORIGINS`, comma separated
+- `EQ_SITE_URL` and `EQ_INDEXNOW_KEY` for the `indexnow` command
 - `EQ_DB_PATH` and `EQ_MEDIA_ROOT` if the database and uploads live elsewhere
 
 Then:
 
 ```
 .venv/bin/python manage.py migrate
+.venv/bin/python manage.py setup_site
 .venv/bin/python manage.py collectstatic --noinput
 ```
 

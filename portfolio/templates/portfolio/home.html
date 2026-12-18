@@ -8,9 +8,9 @@
   </svg>
   <button class="bulb" type="button" data-light aria-label="İşığı yandır"><span class="bulb-cord"></span><span class="bulb-cap"></span><span class="bulb-glass"></span><span class="bulb-cone"></span></button>
   <div class="wrap hero-in">
-    <p class="tag reveal">{% if site.available %}<span class="dot"></span>{% endif %} {{ site.role }} · {{ site.location }}</p>
-    <h1 class="hero-name">
-      {% for word in site.name.split %}<span class="line"><span>{{ word }}{% if forloop.last %}<em class="accent">.</em>{% endif %}</span></span>{% endfor %}
+    <h1 class="hero-h1">
+      <span class="tag">{% if site.available %}<span class="dot"></span>{% endif %} {{ site.role }} · {{ where }}</span>
+      <span class="hero-name">{% for word in site.name.split %}<span class="line"><span>{{ word }}{% if forloop.last %}<em class="accent">.</em>{% endif %}</span></span>{% endfor %}</span>
     </h1>
     <div class="hero-foot">
       <p class="hero-lead reveal">{{ site.tagline }}</p>
@@ -21,7 +21,7 @@
       </div>
     </div>
   </div>
-  {% if site.hero_image %}<div class="hero-photo" style="background-image:url('{{ site.hero_image.url }}')"></div>{% endif %}
+  {% if site.hero_image %}<div class="hero-photo" style="background-image:url('{{ site.hero_image|thumb_url:1600 }}')"></div>{% endif %}
   <div class="wrap hero-scroll mono"><span>aşağı ↓</span><span>{{ site.working_hours }}</span></div>
 </section>
 
@@ -35,16 +35,19 @@
   <div class="wrap about">
     <div class="about-text reveal">
       <p class="tag">( 01 / haqqında )</p>
-      <h2 class="sec-title">İşıq yanır, <span class="muted">sistem dayanıqlı qalır.</span></h2>
+      <h2 class="sec-title">Keyfiyyətli elektrik işləri, <span class="muted">etibarlı usta.</span></h2>
       {% for p in about_paragraphs %}<p class="body">{{ p|linebreaksbr }}</p>{% empty %}
-      <p class="body">{{ site.name }} — {{ site.location }} üzrə yaşayış evləri, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən ustadır. Hər layihədə təhlükəsizlik, səliqə və vaxtında təhvil əsas qaydadır.</p>{% endfor %}
+      <p class="body">{{ site.name }} — {{ where }} və Azərbaycanın digər bölgələrində yaşayış evləri, mənzillər, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən elektrik ustasıdır.</p>
+      <p class="body">Yeni xətlərin çəkilməsindən paylayıcı panelin yığılmasına, işıqlandırmadan nasazlığın tapılmasına qədər hər işdə əsas qayda eynidir: təhlükəsizlik, səliqə və vaxtında təhvil.</p>{% endfor %}
+      <p class="body"><a href="{% url 'about' %}" class="link accent-link">{{ site.name }} haqqında ətraflı &rarr;</a></p>
     </div>
     <div class="about-photo reveal">
-      {% if site.portrait %}<img src="{{ site.portrait.url }}" alt="{{ site.name }}" loading="lazy">{% else %}<div class="ph">{% icon 'bolt' 64 %}</div>{% endif %}
+      {% if site.portrait %}{% img site.portrait site.name|add:" — elektrik ustası" "(max-width: 960px) 90vw, 40vw" %}{% else %}<div class="ph">{% icon 'bolt' 64 %}</div>{% endif %}
     </div>
   </div>
 </section>
 
+{% if stats %}
 <section class="sec sec-tight">
   <div class="wrap">
     <p class="tag reveal">( rəqəmlərlə )</p>
@@ -55,18 +58,39 @@
     </div>
   </div>
 </section>
+{% endif %}
 
-{% if services %}
+{% if all_services %}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 02 / xidmətlər )</p></div>
+    <div class="sec-head reveal"><p class="tag">( 02 / xidmətlər )</p><a href="{% url 'services' %}" class="tag link">bütün xidmətlər &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">Elektrik ustası <span class="muted">xidmətləri</span></h2>
     <div class="services">
-      {% for s in services %}
-      <article class="service reveal">
+      {% for s in all_services %}
+      <a href="{{ s.get_absolute_url }}" class="service reveal">
         <span class="mono r-ix">{{ forloop.counter|pad }}</span>
         <h3>{{ s.title }}</h3>
         <p>{{ s.description }}</p>
-      </article>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if all_areas %}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="tag">( 03 / ərazilər )</p><a href="{% url 'areas' %}" class="tag link">Azərbaycanda elektrik ustası &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">{{ where }} — <span class="muted">usta sizə yaxındır</span></h2>
+    <div class="areas">
+      {% for a in all_areas %}
+      <a href="{{ a.get_absolute_url }}" class="area-card reveal">
+        <span class="mono r-ix">{{ forloop.counter|pad }}</span>
+        <h3>{{ a.locative }} elektrik ustası</h3>
+        <p>{{ a.intro|truncatechars:150 }}</p>
+        <span class="r-arrow" aria-hidden="true">&rarr;</span>
+      </a>
       {% endfor %}
     </div>
   </div>
@@ -75,7 +99,8 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 03 / seçilmiş işlər )</p><a href="{% url 'projects' %}" class="tag link">hamısı &rarr;</a></div>
+    <div class="sec-head reveal"><p class="tag">( 04 / seçilmiş işlər )</p><a href="{% url 'projects' %}" class="tag link">bütün layihələr &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">Görülən <span class="muted">elektrik layihələri</span></h2>
     {% include "portfolio/_rows.html" with items=featured %}
   </div>
 </section>
@@ -83,10 +108,34 @@
 {% if photos %}
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="tag">( 04 / qalereya )</p><a href="{% url 'gallery' %}" class="tag link">bütün fotolar &rarr;</a></div>
+    <div class="sec-head reveal"><p class="tag">( 05 / qalereya )</p><a href="{% url 'gallery' %}" class="tag link">bütün fotolar &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">Obyektlərdən <span class="muted">kadrlar</span></h2>
   </div>
   <div class="strip" data-drag>
-    {% for ph in photos %}<a href="{% url 'gallery' %}" class="strip-item"><img src="{{ ph.url }}" alt="{{ ph.caption }}" loading="lazy" draggable="false"></a>{% endfor %}
+    {% for ph in photos %}<a href="{% url 'gallery' %}" class="strip-item">{% img ph.image ph.alt "(max-width: 600px) 60vw, 28vw" %}</a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if faqs %}
+<section class="sec">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="tag">( 06 / suallar )</p>
+      <h2 class="sec-title sec-title-sm">Tez-tez verilən <span class="muted">suallar</span></h2>
+      <p class="body"><a href="{% url 'faq' %}" class="link accent-link">Bütün suallar &rarr;</a></p>
+    </div>
+    {% include "portfolio/_faq.html" %}
+  </div>
+</section>
+{% endif %}
+
+{% if articles %}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="tag">( 07 / məsləhətlər )</p><a href="{% url 'articles' %}" class="tag link">hamısı &rarr;</a></div>
+    <h2 class="sec-title sec-title-sm reveal">Ustadan <span class="muted">məsləhətlər</span></h2>
+    {% include "portfolio/_articles.html" %}
   </div>
 </section>
 {% endif %}

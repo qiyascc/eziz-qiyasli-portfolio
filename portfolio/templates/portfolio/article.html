@@ -1,0 +1,28 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title page-title-sm"><span class="line"><span>{{ article.title }}</span></span></h1>
+    {% if article.summary %}<p class="lead reveal">{{ article.summary }}</p>{% endif %}
+    <p class="tag byline reveal"><a href="{% url 'about' %}" class="link">{{ site.name }}</a> · <time datetime="{{ article.created|date:'Y-m-d' }}">{{ article.created|date:"d.m.Y" }}</time></p>
+  </div>
+</section>
+{% if article.cover %}<div class="wrap"><figure class="cover reveal">{% img article.cover article.title "(max-width: 1344px) 92vw, 1240px" False "" 1600 %}</figure></div>{% endif %}
+<section class="sec">
+  <div class="wrap detail">
+    <article class="prose reveal">
+      {{ article.body|rich }}
+      {% include "portfolio/_cta.html" %}
+    </article>
+    <aside class="side reveal">
+      <p class="tag">( xidmətlər )</p>
+      <ul class="scope">{% for s in all_services %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ s.get_absolute_url }}" class="link">{{ s.title }}</a></li>{% endfor %}</ul>
+      {% if others %}
+      <p class="tag side-gap">( digər yazılar )</p>
+      <ul class="scope">{% for a in others %}<li><span class="mono">{{ forloop.counter|pad }}</span><a href="{{ a.get_absolute_url }}" class="link">{{ a.title }}</a></li>{% endfor %}</ul>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

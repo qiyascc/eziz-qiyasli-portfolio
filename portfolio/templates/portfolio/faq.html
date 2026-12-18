@@ -1,0 +1,16 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>Suallar və</span></span> <span class="line"><span class="accent">cavablar.</span></span></h1>
+    <p class="lead reveal">Elektrik ustası çağırmazdan əvvəl ən çox soruşulanlar.</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap">
+    {% include "portfolio/_faq.html" with tag="h2" %}
+    {% include "portfolio/_cta.html" %}
+  </div>
+</section>
+{% endblock %}

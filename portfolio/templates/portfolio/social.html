@@ -1,10 +1,9 @@
 {% extends "portfolio/base.html" %}{% load ui %}
-{% block title %}Sosial media — {{ site.name }}{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
-    <p class="tag reveal">( sosial media )</p>
-    <h1 class="page-title"><span class="line"><span>İzləyin,</span></span> <span class="line"><span class="accent">yazın.</span></span></h1>
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>{{ site.name }}</span></span> <span class="line"><span class="accent">sosial mediada.</span></span></h1>
     <p class="lead reveal">Yeni işlər, qısa videolar və məsləhətlər — buradan.</p>
   </div>
 </section>

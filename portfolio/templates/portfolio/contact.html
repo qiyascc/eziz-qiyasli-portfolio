@@ -1,10 +1,10 @@
 {% extends "portfolio/base.html" %}{% load ui %}
-{% block title %}Əlaqə — {{ site.name }}{% endblock %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
-    <p class="tag reveal">( əlaqə )</p>
-    <h1 class="page-title"><span class="line"><span>Usta lazımdır?</span></span> <span class="line"><span class="accent">Yazın.</span></span></h1>
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>Elektrik ustası</span></span> <span class="line"><span class="accent">çağır.</span></span></h1>
+    <p class="lead reveal">Zəng edin, WhatsApp-a yazın və ya formanı doldurun — işin ünvanı və həcmini qeyd edin.</p>
   </div>
 </section>
 <section class="sec sec-top0">

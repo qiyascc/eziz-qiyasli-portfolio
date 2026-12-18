@@ -1,0 +1,29 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    {% include "portfolio/_crumbs.html" %}
+    <h1 class="page-title"><span class="line"><span>{{ site.name }}</span></span> <span class="line"><span class="accent">{{ site.role|lower }}.</span></span></h1>
+    <p class="lead reveal">{{ site.tagline }}</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap about">
+    <div class="about-text prose reveal">
+      <h2>{{ site.name }} kimdir?</h2>
+      {% for p in about_paragraphs %}<p>{{ p|linebreaksbr }}</p>{% empty %}
+      <p>{{ site.name }} — Azərbaycanda yaşayış evləri, mənzillər, ofislər, mağazalar və sənaye obyektlərində elektrik işləri görən elektrik ustasıdır. Əsas iş əraziləri {% for a in all_areas %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% endfor %}, lakin layihədən asılı olaraq ölkənin digər şəhər və rayonlarına da gedir.</p>
+      <p>Hər obyektdə iş eyni ardıcıllıqla qurulur: əvvəlcə yük və ehtiyac müəyyən edilir, sonra xətlər və panel planlanır, montaj səliqə ilə aparılır və sonda bütün sistem yoxlanılaraq təhvil verilir.</p>{% endfor %}
+      <h2>Hansı işləri görür?</h2>
+      <ul>{% for s in all_services %}<li><a href="{{ s.get_absolute_url }}">{{ s.title }}</a> — {{ s.description }}</li>{% endfor %}</ul>
+      <h2>Harada işləyir?</h2>
+      <p>{% for a in all_areas %}<a href="{{ a.get_absolute_url }}">{{ a.locative }} elektrik ustası</a>{% if not forloop.last %}, {% endif %}{% endfor %}{% if all_areas %} və {% endif %}<a href="{% url 'areas' %}">Azərbaycanın digər əraziləri</a>.</p>
+      {% if project_count %}<p><a href="{% url 'projects' %}">Tamamlanmış {{ project_count }} layihəyə baxın &rarr;</a></p>{% endif %}
+      {% include "portfolio/_cta.html" %}
+    </div>
+    <div class="about-photo reveal">
+      {% if site.portrait %}{% img site.portrait site.name|add:" — elektrik ustası" "(max-width: 960px) 90vw, 40vw" False %}{% else %}<div class="ph">{% icon 'bolt' 64 %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

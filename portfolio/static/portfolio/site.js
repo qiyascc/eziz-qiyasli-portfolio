@@ -9,10 +9,10 @@
   const settle = () => setTimeout(() => body.classList.add('settled'), 1400);
   const done = () => { p = 100; paint(); setTimeout(() => { body.classList.add('loaded'); settle(); }, 200); };
   const paint = () => { if (pct) pct.textContent = Math.floor(p); if (bar) bar.style.width = p + '%'; };
-  const tick = setInterval(() => { p = Math.min(p + Math.random() * 18, 92); paint(); }, 90);
+  const tick = setInterval(() => { p = Math.min(p + Math.random() * 30, 92); paint(); }, 60);
   const finish = () => { clearInterval(tick); done(); };
   if (sessionStorage.getItem('seen') || reduced) { clearInterval(tick); body.classList.add('loaded'); settle(); }
-  else { sessionStorage.setItem('seen', '1'); window.addEventListener('load', finish); setTimeout(finish, 2500); }
+  else { sessionStorage.setItem('seen', '1'); if (document.readyState !== 'loading') setTimeout(finish, 350); else document.addEventListener('DOMContentLoaded', () => setTimeout(finish, 350)); }
 
   let lenis = null;
   if (window.Lenis && !reduced) {

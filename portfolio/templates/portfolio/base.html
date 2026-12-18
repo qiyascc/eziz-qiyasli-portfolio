@@ -1,24 +1,49 @@
 {% load static ui %}<!doctype html>
-<html lang="az">
+<html lang="az" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className='js';</script>
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}">
+<meta name="keywords" content="{{ seo.keywords }}">
+<meta name="robots" content="{{ seo.robots }}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="az" href="{{ canonical }}">
+<link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+<meta name="geo.region" content="AZ">
+{% if site.base_city %}<meta name="geo.placename" content="{{ site.base_city }}">{% endif %}
+{% if site.latitude and site.longitude %}<meta name="geo.position" content="{{ site.latitude }};{{ site.longitude }}"><meta name="ICBM" content="{{ site.latitude }}, {{ site.longitude }}">{% endif %}
+{% if site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
+{% if site.bing_verification %}<meta name="msvalidate.01" content="{{ site.bing_verification }}">{% endif %}
+{% if site.yandex_verification %}<meta name="yandex-verification" content="{{ site.yandex_verification }}">{% endif %}
+<meta property="og:type" content="{{ seo.type }}">
+<meta property="og:locale" content="az_AZ">
+<meta property="og:site_name" content="{{ site.name }} — {{ site.role }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ seo.title }}">
+<meta property="og:description" content="{{ seo.description }}">
+<meta property="og:image" content="{{ seo.image }}">
+<meta property="og:image:alt" content="{{ site.name }} — {{ site.role }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo.title }}">
+<meta name="twitter:description" content="{{ seo.description }}">
+<meta name="twitter:image" content="{{ seo.image }}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0D10">
-<title>{% block title %}{{ site.name }} — {{ site.role }}{% endblock %}</title>
-<meta name="description" content="{% block description %}{{ site.meta_description|default:site.tagline }}{% endblock %}">
-<link rel="canonical" href="{{ request.build_absolute_uri }}">
-<link rel="icon" href="{% static 'portfolio/favicon.svg' %}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:title" content="{% block og_title %}{{ site.name }} — {{ site.role }}{% endblock %}">
-<meta property="og:description" content="{{ site.meta_description|default:site.tagline }}">
-{% block og_image %}{% if site.hero_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site.hero_image.url }}">{% endif %}{% endblock %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#070A0F">
+<link rel="icon" href="{% static 'portfolio/favicon.svg' %}" type="image/svg+xml">
+<link rel="icon" href="{% static 'portfolio/icon-48.png' %}" sizes="48x48" type="image/png">
+<link rel="icon" href="{% static 'portfolio/icon-192.png' %}" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{% static 'portfolio/apple-touch-icon.png' %}">
+<link rel="manifest" href="{% url 'manifest' %}">
+<link rel="preload" href="{% static 'portfolio/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'portfolio/fonts/geist-latin-ext.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'portfolio/fonts.css' %}">
 <link rel="stylesheet" href="{% static 'portfolio/site.css' %}">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Electrician","name":"{{ site.name|escapejs }}","description":"{{ site.tagline|escapejs }}","url":"{{ request.scheme }}://{{ request.get_host }}/",{% if site.phone %}"telephone":"{{ site.phone|escapejs }}",{% endif %}"areaServed":"{{ site.location|escapejs }}","sameAs":[{% for s in socials %}"{{ s.url|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}]}</script>
+<script type="application/ld+json">{{ ld }}</script>
+{% if site.analytics_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.analytics_id|escapejs }}');</script>{% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
 <a class="sr-only" href="#main">Məzmuna keç</a>
@@ -31,9 +56,9 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a href="{% url 'home' %}" class="brand">{% icon 'bolt' 18 %}<span>{{ site.name }}</span></a>
-    <nav class="top-nav mono">
-      {% for key, label in nav %}{% if not forloop.first %}<a href="{% url key %}" class="{% if request.resolver_match.url_name == key or request.resolver_match.url_name == 'project' and key == 'projects' %}on{% endif %}">{{ label }}</a>{% endif %}{% endfor %}
+    <a href="{% url 'home' %}" class="brand" aria-label="{{ site.name }} — {{ site.role }}">{% icon 'bolt' 18 %}<span>{{ site.name }}</span></a>
+    <nav class="top-nav mono" aria-label="Əsas menyu">
+      {% for key, label in nav %}{% if not forloop.first %}<a href="{% url key %}"{% if section == key %} class="on" aria-current="page"{% endif %}>{{ label }}</a>{% endif %}{% endfor %}
     </nav>
     <button class="menu-btn mono" aria-expanded="false" aria-controls="menu"><span>Menyu</span><i></i></button>
   </div>
@@ -41,13 +66,14 @@
 
 <div class="menu" id="menu" hidden>
   <div class="wrap menu-in">
-    <nav class="menu-nav">
+    <nav class="menu-nav" aria-label="Menyu">
       {% for key, label in nav %}
       <a href="{% url key %}" class="menu-link"><span class="mono">{{ forloop.counter|pad }}</span>{{ label }}</a>
       {% endfor %}
     </nav>
     <div class="menu-meta mono">
       {% if site.available %}<p class="tag"><span class="dot"></span> Yeni sifarişlər qəbul olunur</p>{% endif %}
+      {% for key, label in nav_more %}<a href="{% url key %}">{{ label }}</a>{% endfor %}
       {% if site.phone %}<a href="tel:{{ site.phone_link }}">{{ site.phone }}</a>{% endif %}
       {% for s in socials %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.get_platform_display|lower }} &#8599;</a>{% endfor %}
     </div>
@@ -64,29 +90,40 @@
     </div>
     <div class="foot-grid mono">
       <div>
-        <p class="tag">Ustad</p>
-        <p>{{ site.name }}<br>{{ site.role }} · {{ site.location }}</p>
-      </div>
-      <div>
-        <p class="tag">Əlaqə</p>
+        <p class="tag">Usta</p>
+        <p><a href="{% url 'about' %}">{{ site.name }}</a><br>{{ site.role }} · {{ site.location }}</p>
         {% if site.phone %}<p><a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></p>{% endif %}
         {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
         {% if site.working_hours %}<p>{{ site.working_hours }}</p>{% endif %}
       </div>
       <div>
-        <p class="tag">Sosial</p>
-        {% for s in socials %}<p><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.get_platform_display }} &#8599;</a></p>{% empty %}<p><a href="{% url 'social' %}">Sosial media</a></p>{% endfor %}
+        <p class="tag">Xidmətlər</p>
+        {% for s in all_services %}<p><a href="{{ s.get_absolute_url }}">{{ s.title }}</a></p>{% endfor %}
+      </div>
+      <div>
+        <p class="tag">Elektrik ustası</p>
+        {% for a in all_areas %}<p><a href="{{ a.get_absolute_url }}">{{ a.locative }} elektrik ustası</a></p>{% endfor %}
+        <p><a href="{% url 'areas' %}">Azərbaycanda elektrik ustası</a></p>
+      </div>
+      <div>
+        <p class="tag">Sayt</p>
+        <p><a href="{% url 'projects' %}">Layihələr</a></p>
+        <p><a href="{% url 'gallery' %}">Qalereya</a></p>
+        <p><a href="{% url 'articles' %}">Məsləhətlər</a></p>
+        <p><a href="{% url 'faq' %}">Suallar</a></p>
+        <p><a href="{% url 'social' %}">Sosial media</a></p>
+        {% for s in socials %}<p><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.get_platform_display }} &#8599;</a></p>{% endfor %}
       </div>
     </div>
-    <div class="foot-base mono"><span>&copy; {% now "Y" %} {{ site.name }}</span><a href="#main" class="to-top">yuxarı &uarr;</a></div>
+    <div class="foot-base mono"><span>&copy; {% now "Y" %} {{ site.name }} — {{ site.role|lower }}</span><a href="#main" class="to-top">yuxarı &uarr;</a></div>
   </div>
 </footer>
 
 {% if site.whatsapp %}
-<a class="wa-float" href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% icon 'whatsapp' 24 %}</a>
+<a class="wa-float" href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" aria-label="WhatsApp ilə yaz">{% icon 'whatsapp' 24 %}</a>
 {% endif %}
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="{% static 'portfolio/lenis.min.js' %}" defer></script>
 <script src="{% static 'portfolio/site.js' %}" defer></script>
 </body>
 </html>
