@@ -1,0 +1,25 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block title %}Qalereya — {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="tag reveal">( qalereya / {{ photos|length|pad }} )</p>
+    <h1 class="page-title"><span class="line"><span>Obyektlərdən</span></span> <span class="line"><span class="accent">kadrlar.</span></span></h1>
+    <p class="lead reveal">İş prosesi, panellər, montaj və təhvil anları.</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap">
+    <div class="masonry" data-lightbox>
+      {% for ph in photos %}
+      <a href="{{ ph.url }}" class="m-item reveal" data-caption="{{ ph.caption }}">
+        <img src="{{ ph.url }}" alt="{{ ph.caption }}" loading="lazy">
+        {% if ph.caption %}<span class="m-cap mono">{{ ph.caption }}</span>{% endif %}
+      </a>
+      {% empty %}
+      <div class="empty reveal"><p class="tag">( boşdur )</p><p>Fotolar tezliklə əlavə olunacaq.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

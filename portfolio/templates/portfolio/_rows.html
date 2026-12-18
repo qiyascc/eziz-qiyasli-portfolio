@@ -1,0 +1,17 @@
+{% load ui %}<div class="rows" data-preview>
+  {% for p in items %}
+  <a href="{{ p.get_absolute_url }}" class="row reveal" data-img="{{ p.cover_url }}">
+    <span class="mono r-ix">{{ forloop.counter|pad }}</span>
+    <span class="r-title">{{ p.title }}</span>
+    <span class="mono r-meta">{% if p.city %}{{ p.city }}{% endif %}{% if p.city and p.year %} · {% endif %}{% if p.year %}{{ p.year }}{% endif %}</span>
+    <span class="mono r-cat">{{ p.category|default:"" }}</span>
+    <span class="r-arrow">&rarr;</span>
+  </a>
+  {% empty %}
+  <div class="empty reveal">
+    <p class="tag">( boşdur )</p>
+    <p>Layihələr tezliklə əlavə olunacaq.</p>
+  </div>
+  {% endfor %}
+  <div class="row-preview" aria-hidden="true"><img alt=""></div>
+</div>

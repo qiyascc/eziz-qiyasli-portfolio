@@ -1,0 +1,55 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block title %}{{ project.title }} — {{ site.name }}{% endblock %}
+{% block description %}{{ project.summary|default:project.description|truncatechars:160 }}{% endblock %}
+{% block og_title %}{{ project.title }}{% endblock %}
+{% block og_image %}{% if project.cover_url %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ project.cover_url }}">{% endif %}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="tag reveal"><a href="{% url 'projects' %}" class="link">&larr; layihələr</a> / {{ project.category|default:"layihə"|lower }}</p>
+    <h1 class="page-title page-title-sm"><span class="line"><span>{{ project.title }}</span></span></h1>
+    {% if project.summary %}<p class="lead reveal">{{ project.summary }}</p>{% endif %}
+    <dl class="facts mono reveal">
+      {% if project.city %}<div><dt>Yer</dt><dd>{{ project.city }}</dd></div>{% endif %}
+      {% if project.year %}<div><dt>İl</dt><dd>{{ project.year }}</dd></div>{% endif %}
+      {% if project.client %}<div><dt>Sifarişçi</dt><dd>{{ project.client }}</dd></div>{% endif %}
+      {% if project.duration %}<div><dt>Müddət</dt><dd>{{ project.duration }}</dd></div>{% endif %}
+      {% if project.category %}<div><dt>Növ</dt><dd>{{ project.category }}</dd></div>{% endif %}
+    </dl>
+  </div>
+</section>
+{% if project.cover_url %}
+<div class="wrap"><figure class="cover reveal"><img src="{{ project.cover_url }}" alt="{{ project.title }}"></figure></div>
+{% endif %}
+<section class="sec">
+  <div class="wrap detail">
+    <div class="detail-text reveal">
+      <p class="tag">( təsvir )</p>
+      {% for p in paragraphs %}<p class="body">{{ p|linebreaksbr }}</p>{% empty %}<p class="body muted">Təsvir əlavə olunmayıb.</p>{% endfor %}
+    </div>
+    {% if project.scope_items %}
+    <div class="detail-scope reveal">
+      <p class="tag">( görülən işlər )</p>
+      <ul class="scope">{% for s in project.scope_items %}<li><span class="mono">{{ forloop.counter|pad }}</span>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% if images %}
+<section class="sec sec-top0">
+  <div class="wrap">
+    <p class="tag reveal">( fotolar / {{ images|length|pad }} )</p>
+    <div class="masonry" data-lightbox>
+      {% for img in images %}<a href="{{ img.image.url }}" class="m-item reveal" data-caption="{{ img.caption }}"><img src="{{ img.image.url }}" alt="{{ img.caption|default:project.title }}" loading="lazy">{% if img.caption %}<span class="m-cap mono">{{ img.caption }}</span>{% endif %}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% if next %}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <a href="{% url 'project' next.0 %}" class="next reveal"><span class="tag">( növbəti layihə )</span><span class="next-title">{{ next.1 }} <span class="accent">&rarr;</span></span></a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

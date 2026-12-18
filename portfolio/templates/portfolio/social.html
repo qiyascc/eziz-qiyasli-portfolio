@@ -1,0 +1,28 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block title %}Sosial media — {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="tag reveal">( sosial media )</p>
+    <h1 class="page-title"><span class="line"><span>İzləyin,</span></span> <span class="line"><span class="accent">yazın.</span></span></h1>
+    <p class="lead reveal">Yeni işlər, qısa videolar və məsləhətlər — buradan.</p>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap">
+    <div class="socials">
+      {% for s in socials %}
+      <a href="{{ s.url }}" target="_blank" rel="noopener" class="social reveal">
+        <span class="social-ic">{% icon s.platform 26 %}</span>
+        <span class="social-name">{{ s.get_platform_display }}</span>
+        <span class="mono social-handle">{{ s.handle }}</span>
+        <span class="r-arrow">&#8599;</span>
+      </a>
+      {% endfor %}
+      {% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" class="social reveal"><span class="social-ic">{% icon 'whatsapp' 26 %}</span><span class="social-name">WhatsApp</span><span class="mono social-handle">{{ site.whatsapp }}</span><span class="r-arrow">&#8599;</span></a>{% endif %}
+      {% if site.phone %}<a href="tel:{{ site.phone_link }}" class="social reveal"><span class="social-ic">{% icon 'phone' 26 %}</span><span class="social-name">Zəng</span><span class="mono social-handle">{{ site.phone }}</span><span class="r-arrow">&rarr;</span></a>{% endif %}
+      {% if not socials and not site.whatsapp and not site.phone %}<div class="empty reveal"><p class="tag">( boşdur )</p><p>Hesablar tezliklə əlavə olunacaq.</p></div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

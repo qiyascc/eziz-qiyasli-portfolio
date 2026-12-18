@@ -1,0 +1,35 @@
+{% extends "portfolio/base.html" %}{% load ui %}
+{% block title %}Əlaqə — {{ site.name }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="tag reveal">( əlaqə )</p>
+    <h1 class="page-title"><span class="line"><span>Usta lazımdır?</span></span> <span class="line"><span class="accent">Yazın.</span></span></h1>
+  </div>
+</section>
+<section class="sec sec-top0">
+  <div class="wrap contact">
+    <div class="contact-info reveal">
+      {% if site.phone %}<a href="tel:{{ site.phone_link }}" class="ci">{% icon 'phone' %}<span><small class="tag">Telefon</small>{{ site.phone }}</span></a>{% endif %}
+      {% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp_digits }}" target="_blank" rel="noopener" class="ci">{% icon 'whatsapp' %}<span><small class="tag">WhatsApp</small>{{ site.whatsapp }}</span></a>{% endif %}
+      {% if site.email %}<a href="mailto:{{ site.email }}" class="ci">{% icon 'mail' %}<span><small class="tag">E-poçt</small>{{ site.email }}</span></a>{% endif %}
+      <div class="ci">{% icon 'pin' %}<span><small class="tag">Xidmət ərazisi</small>{{ site.location }}</span></div>
+      {% if site.working_hours %}<div class="ci">{% icon 'clock' %}<span><small class="tag">İş saatları</small>{{ site.working_hours }}</span></div>{% endif %}
+      {% if socials %}<div class="ci-socials">{% for s in socials %}<a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.get_platform_display }}">{% icon s.platform %}</a>{% endfor %}</div>{% endif %}
+    </div>
+    <form method="post" class="form reveal" novalidate>
+      {% csrf_token %}
+      {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+      {{ form.website }}
+      {% for field in form.visible_fields %}
+      <label class="field {% if field.errors %}err{% endif %}">
+        <span class="tag">{% if field.name == 'name' %}Ad{% elif field.name == 'phone' %}Telefon{% elif field.name == 'email' %}E-poçt{% else %}Mesaj{% endif %}</span>
+        {{ field }}
+        {% if field.errors %}<small>Bu xananı düzgün doldurun.</small>{% endif %}
+      </label>
+      {% endfor %}
+      <button class="btn btn-solid" type="submit">Göndər &rarr;</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
